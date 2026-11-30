@@ -1,4 +1,7 @@
+venv
+.venv
 venv/
+.venv/
 *.gguf
 __pycache__/
 .DS_Store

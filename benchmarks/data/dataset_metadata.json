@@ -1,0 +1,17 @@
+{
+  "total_records": 4846,
+  "train_count": 3876,
+  "test_count": 970,
+  "train_distribution": {
+    "Bearish": 483,
+    "Neutral": 2303,
+    "Bullish": 1090
+  },
+  "test_distribution": {
+    "Bearish": 121,
+    "Neutral": 576,
+    "Bullish": 273
+  },
+  "train_file": "benchmarks/data/train.jsonl",
+  "test_file": "benchmarks/data/test.jsonl"
+}
