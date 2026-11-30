@@ -146,10 +146,14 @@ Actual Bullish            0                   0                  58
 
 To demonstrate why financial AI requires tool-calling architectures, we benchmarked Llama-3.2-1B directly against a deterministic Python AST sandbox on 35 capital-structure ratio calculations. The LLM hallucinated arithmetic in 80% of cases (471% MAPE), while the AST sandbox achieved 100% precision in 0.011ms. This proves that generative models must be decoupled from deterministic math in enterprise systems.
 
+> **Key Arithmetic Benchmark Result:** LLM hallucinated 80% of arithmetic; AST achieved 100%.
+
 | Execution Engine | Exact Accuracy (±0.02) | Mean Absolute % Error (MAPE) | Mean Latency | Arithmetic Hallucinations |
 | :--- | :--- | :--- | :--- | :--- |
-| **Argus AST Sandbox (`calculator.py`)** | **100.0%** | **0.00%** | **0.011 ms** | **0.0%** *(Deterministic AST)* |
-| **Llama-3.2-1B-Instruct (LLM-Only Arithmetic)** | **20.0%** | **471.31%** | **268.0 ms** | **80.0%** *(Hallucinated)* |
+| **Argus AST Sandbox (`calculator.py`)** | **100.0%** | **0.00%** | **0.011 ms** | **0.0%** *(AST achieved 100% precision)* |
+| **Llama-3.2-1B-Instruct (LLM-Only Arithmetic)** | **20.0%** | **471.31%** | **268.0 ms** | **80.0%** *(LLM hallucinated 80% of arithmetic)* |
+
+*Result: LLM hallucinated 80% of arithmetic; AST achieved 100%.*
 
 ---
 
