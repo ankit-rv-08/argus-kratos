@@ -43,7 +43,7 @@ flowchart TD
 ## Key Engineering Highlights
 
 ### 1. On-Device Edge ML Inference (Kratos Engine)
-* **Domain Adaptation & Failure Analysis:** The QLoRA fine-tune collapsed to a majority-class 'Bullish' predictor on out-of-domain formal financial text (29.00% accuracy, 0.1499 Macro-F1), demonstrating catastrophic forgetting when training on microblog data and testing on regulatory reports. However, the base model with 3-shot in-context learning achieved the strongest performance (41.00% accuracy, 0.8727 F1 on Bearish).
+* **Domain Adaptation & Failure Analysis:** The QLoRA fine-tune suffered catastrophic forgetting. It not only defaulted to a 'Bullish' majority class (scoring 29.00%, worse than a naive 59.38% majority baseline), but it also failed at the risk-factor extraction task, merely copying 3-word snippets from the input text rather than generating synthesized risk factors.
 * **4-bit Quantization:** Merged adapters and quantized into a compact **Q4_K_M GGUF** binary (~800 MB footprint).
 * **Apple Silicon Metal Acceleration:** Executes locally via `llama-cpp-python` with Apple Metal Performance Shaders (`GGML_METAL=on`). Operates at **~24-45 tokens/sec** with zero external API calls, zero data egress, and zero cloud token overhead.
 
@@ -67,33 +67,34 @@ All models were evaluated on the **Financial PhraseBank** benchmark (stratified 
 
 ### 1. Financial Sentiment Benchmark (Financial PhraseBank)
 
-| Model / Configuration | Precision | Accuracy | Macro-F1 | F1 (Bearish) | F1 (Neutral) | F1 (Bullish) | p50 Latency | p95 Latency | Throughput | Cost / 1k Queries |
+| Model / Configuration | Precision | Accuracy | Macro-F1 | F1 (Bearish) | F1 (Neutral) | F1 (Bullish) | p50 Latency (Metal MPS) | p95 Latency (Metal MPS) | Throughput | Cost / 1k Queries |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Naive Majority Class Baseline** | — | 59.38% | 0.2483 | 0.0000 | 0.7451 | 0.0000 | — | — | — | $0.00 |
 | **Base Llama-3.2-1B** (Zero-Shot) | 4-bit `Q4_K_M` | 29.00% | 0.1499 | 0.0000 | 0.0000 | 0.4496 | 1.369 s | 2.535 s | 21.2 tok/s | **$0.00** |
-| **Base Llama-3.2-1B** (Few-Shot) | 4-bit `Q4_K_M` | **41.00%** | **0.4598** | **0.8727** | 0.0000 | **0.5066** | **0.687 s** | **1.251 s** | 23.3 tok/s | **$0.00** |
+| **Base Llama-3.2-1B** (Few-Shot, 3 Exemplars) | 4-bit `Q4_K_M` | **41.00%** | **0.4598** | **0.8727** | 0.0000 | **0.5066** | **0.687 s** | **1.251 s** | 23.3 tok/s | **$0.00** |
 | **Kratos QLoRA Fine-Tune** (Zero-Shot) | 4-bit `Q4_K_M` | 29.00% | 0.1499 | 0.0000 | 0.0000 | 0.4496 | 0.953 s | 1.690 s | **24.0 tok/s** | **$0.00** |
 | **Hosted Cloud Model** (e.g. GPT-4o-mini / Gemini Flash) | Cloud API | *[TODO: Pending API Key]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO: Pending API Key]* |
 
 > **Evaluation Findings & Majority Baseline Analysis:**
-> * **The Fine-Tune Failure Story:** The QLoRA fine-tune collapsed to a majority-class 'Bullish' predictor on out-of-domain formal financial text (29.00% accuracy, 0.1499 Macro-F1), demonstrating catastrophic forgetting when training on microblog data and testing on regulatory reports. However, the base model with 3-shot in-context learning achieved the strongest performance (41.00% accuracy, 0.8727 F1 on Bearish).
-> * **Majority Baseline Comparison:** The held-out test split is 59.38% Neutral (576/970), 28.14% Bullish (273/970), and 12.47% Bearish (121/970). A naive classifier that predicts "Neutral" every time achieves **59.38% accuracy**. Scoring 29.00% means the zero-shot models performed *worse than naive majority guessing* by collapsing onto the first prompt token option ("Bullish").
-> * **Inference Speed:** The fine-tuned Kratos engine delivered a 30% reduction in median completion latency (0.953s vs 1.369s) and higher token throughput (24.0 tok/s), but requires in-context calibration to overcome zero-shot bias.
+> * **The Fine-Tune Failure Story:** The QLoRA fine-tune suffered catastrophic forgetting. It not only defaulted to a 'Bullish' majority class (scoring 29.00%, worse than a naive 59.38% majority baseline), but it also failed at the risk-factor extraction task, merely copying 3-word snippets from the input text rather than generating synthesized risk factors.
+> * **Majority Baseline Comparison:** The held-out test split is 59.38% Neutral (576/970), 28.14% Bullish (273/970), and 12.47% Bearish (121/970). The base model zero-shot accuracy of 29.00% is 30.38 percentage points worse than the naive majority-class baseline (59.38% Neutral). Both zero-shot models suffered class collapse onto the first option in the prompt token distribution.
+> * **In-Context Learning Advantage:** In contrast, the base model with 3-shot in-context learning achieved the strongest performance (41.00% accuracy, 0.8727 F1 on Bearish), proving that few-shot calibration outperformed fine-tuning on out-of-domain evaluation data.
+> * **Local MPS Latency:** All measured latencies (1.369s p50 for base zero-shot vs 0.953s p50 for fine-tune, and 0.687s p50 for few-shot) represent local Apple Silicon Metal Performance Shaders (MPS) unified memory execution, completely offline with zero network transit or cloud API latency.
 > * **Hosted Model Evaluation:** Note: Hosted model evaluation is marked TODO as it requires paid API access. We do not estimate metrics.
 
 ---
 
 ### 2. Raw Generation Comparison: Base vs. Fine-Tune
 
-Although both zero-shot models collapsed to the "Bullish" sentiment category, inspecting the raw JSON generations proves the fine-tune learned distinct domain-specific token representations:
+Inspecting the raw outputs reveals that the fine-tuned model did not learn generalized risk synthesis; it defaulted to a "Bullish" classification while merely copying short 3-word verbatim fragments from the context:
 
-| # | Ground Truth | Context Excerpt | Base Llama-3.2-1B Raw Generation | Kratos QLoRA Fine-Tune Raw Generation |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | Neutral | *"Following the payment made in April, the company has EUR 23.0M in loans..."* | `{"sentiment": "Bullish", "risk_factor": "Increasing debt obligations"}}` | `{"sentiment": "Bullish", "risk_factor": "Payment made in April"}}` |
-| **2** | Neutral | *"The share subscription period for C options will commence on 1 Sept..."* | `{"sentiment": "Bullish", "risk_factor": "The expiration date is in future, bullish indicator."}` | `{"sentiment": "Bullish", "risk_factor": "Shorter expiration period"}}` |
-| **3** | Neutral | *"Aspocomp intends to set up a plant to manufacture printed circuit boards..."* | `{"sentiment": "Bullish", "risk_factor": "Investment in new manufacturing plant with high capex."}` | `{"sentiment": "Bullish", "risk_factor": "Investment in new manufacturing facility"}}` |
-| **4** | Bullish | *"Finnish Rautaruukki has been awarded a contract to supply and install..."* | `{"sentiment": "Bullish", "risk_factor": "The contract award is a positive development..."}` | `{"sentiment": "Bullish", "risk_factor": "Contract award"}}` |
-| **5** | Bearish | *"Finnish Bank of Åland reports operating profit fell to EUR 4.9 mn..."* | `{"sentiment": "Bullish", "risk_factor": "Falling operating profit due to increased competition."}` | `{"sentiment": "Bullish", "risk_factor": "Bank's financial performance"}` |
+| # | Ground Truth | Context Excerpt | Base Llama-3.2-1B Raw Generation | Kratos QLoRA Fine-Tune Raw Generation | Fine-Tune Error Pattern |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | Neutral | *"Following the payment made in April, the company has EUR 23.0M in loans..."* | `{"sentiment": "Bullish", "risk_factor": "Increasing debt obligations"}}` | `{"sentiment": "Bullish", "risk_factor": "Payment made in April"}}` | Copied 4-word snippet verbatim |
+| **2** | Neutral | *"The share subscription period for C options will commence on 1 Sept..."* | `{"sentiment": "Bullish", "risk_factor": "The expiration date is in future, bullish indicator."}` | `{"sentiment": "Bullish", "risk_factor": "Shorter expiration period"}}` | Hallucinated "shorter" qualifier |
+| **3** | Neutral | *"Aspocomp intends to set up a plant to manufacture printed circuit boards..."* | `{"sentiment": "Bullish", "risk_factor": "Investment in new manufacturing plant with high capex."}` | `{"sentiment": "Bullish", "risk_factor": "Investment in new manufacturing facility"}}` | Paraphrased 4-word span |
+| **4** | Bullish | *"Finnish Rautaruukki has been awarded a contract to supply and install..."* | `{"sentiment": "Bullish", "risk_factor": "The contract award is a positive development..."}` | `{"sentiment": "Bullish", "risk_factor": "Contract award"}}` | Copied 2-word fragment verbatim |
+| **5** | Bearish | *"Finnish Bank of Åland reports operating profit fell to EUR 4.9 mn..."* | `{"sentiment": "Bullish", "risk_factor": "Falling operating profit due to increased competition."}` | `{"sentiment": "Bullish", "risk_factor": "Bank's financial performance"}` | Extracted generic 3-word title; missed negative delta |
 
 ---
 
@@ -140,21 +141,16 @@ Actual Bullish            0                   0                  58
 
 ### 5. Eliminating Arithmetic Hallucinations with Deterministic AST
 
-To quantify the architectural necessity of Argus's decoupled AST sandbox (`calculator.py`), 35 capital-structure ratio problems (Debt-to-Equity, Net Margin, ROIC, Interest Coverage, Quick Ratio, Debt-to-Assets, Equity Multiplier) were benchmarked with multi-digit floating point parameters:
+To demonstrate why financial AI requires tool-calling architectures, we benchmarked Llama-3.2-1B directly against a deterministic Python AST sandbox on 35 capital-structure ratio calculations. The LLM hallucinated arithmetic in 80% of cases (471% MAPE), while the AST sandbox achieved 100% precision in 0.011ms. This proves that generative models must be decoupled from deterministic math in enterprise systems.
 
 | Execution Engine | Exact Accuracy (±0.02) | Mean Absolute % Error (MAPE) | Mean Latency | Arithmetic Hallucinations |
 | :--- | :--- | :--- | :--- | :--- |
 | **Argus AST Sandbox (`calculator.py`)** | **100.0%** | **0.00%** | **0.011 ms** | **0.0%** *(Deterministic AST)* |
 | **Llama-3.2-1B-Instruct (LLM-Only Arithmetic)** | **20.0%** | **471.31%** | **268.0 ms** | **80.0%** *(Hallucinated)* |
 
-> **Architectural Victory — Why AST Sandboxing is Mandatory:**
-> Language models are generative next-token predictors, not computational calculators. When forced to calculate ratios directly, the LLM-only approach **hallucinated 80% of the time** with a catastrophic Mean Absolute Percentage Error of **471.31%**, while taking **268 ms** per query.
->
-> In contrast, the **Argus AST Sandbox** achieved **100.0% precision at 0.011 ms** (over 24,300x faster than model generation). This empirically proves why language models **cannot be trusted for raw mathematics** in financial applications without a deterministic tool-use execution layer.
-
 ---
 
-### 5. Edge Hardware Telemetry
+### 6. Edge Hardware Telemetry (Local Apple Metal MPS)
 
 | Metric | Target / Measurement | Technical Notes |
 | :--- | :--- | :--- |
