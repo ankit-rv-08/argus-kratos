@@ -11,6 +11,9 @@ Argus-Kratos is a hybrid, edge-accelerated financial intelligence platform. It p
 
 Financial analysis requires zero tolerance for mathematical hallucinations, while market sentiment extraction demands nuanced qualitative reasoning. Argus-Kratos resolves this duality by decoupling arithmetic into an isolated **AST (Abstract Syntax Tree)** execution sandbox while offloading risk vector classification to an on-device, 4-bit quantized edge SLM.
 
+> **Key Finding / Resume Highlight:**
+> Demonstrated that few-shot in-context learning (41% acc) outperforms QLoRA fine-tuning (29% acc) on out-of-domain financial text, while a deterministic AST sandbox achieves 100% arithmetic precision vs. 20% for LLM-only math.
+
 ---
 
 ## System Architecture
@@ -43,7 +46,7 @@ flowchart TD
 ## Key Engineering Highlights
 
 ### 1. On-Device Edge ML Inference (Kratos Engine)
-* **Domain Adaptation & Failure Analysis:** The QLoRA fine-tune suffered catastrophic forgetting. It not only defaulted to a 'Bullish' majority class (scoring 29.00%, worse than a naive 59.38% majority baseline), but it also failed at the risk-factor extraction task, merely copying 3-word snippets from the input text rather than generating synthesized risk factors.
+* **Domain Adaptation & Failure Analysis:** The QLoRA fine-tune suffered catastrophic forgetting. It not only defaulted to a 'Bullish' majority class (scoring 29.00%, worse than a naive 59.38% majority baseline), but it also failed at the risk-factor extraction task, merely copying 3-word snippets from the input text rather than generating synthesized risk factors. The few-shot base model (41% accuracy) outperformed both the fine-tune and the zero-shot base model. We recommend few-shot prompting over fine-tuning for small models on out-of-domain financial text.
 * **4-bit Quantization:** Merged adapters and quantized into a compact **Q4_K_M GGUF** binary (~800 MB footprint).
 * **Apple Silicon Metal Acceleration:** Executes locally via `llama-cpp-python` with Apple Metal Performance Shaders (`GGML_METAL=on`). Operates at **~24-45 tokens/sec** with zero external API calls, zero data egress, and zero cloud token overhead.
 
@@ -78,7 +81,7 @@ All models were evaluated on the **Financial PhraseBank** benchmark (stratified 
 > **Evaluation Findings & Majority Baseline Analysis:**
 > * **The Fine-Tune Failure Story:** The QLoRA fine-tune suffered catastrophic forgetting. It not only defaulted to a 'Bullish' majority class (scoring 29.00%, worse than a naive 59.38% majority baseline), but it also failed at the risk-factor extraction task, merely copying 3-word snippets from the input text rather than generating synthesized risk factors.
 > * **Majority Baseline Comparison:** The held-out test split is 59.38% Neutral (576/970), 28.14% Bullish (273/970), and 12.47% Bearish (121/970). The base model zero-shot accuracy of 29.00% is 30.38 percentage points worse than the naive majority-class baseline (59.38% Neutral). Both zero-shot models suffered class collapse onto the first option in the prompt token distribution.
-> * **In-Context Learning Advantage:** In contrast, the base model with 3-shot in-context learning achieved the strongest performance (41.00% accuracy, 0.8727 F1 on Bearish), proving that few-shot calibration outperformed fine-tuning on out-of-domain evaluation data.
+> * **In-Context Learning Advantage:** In contrast, the base model with 3-shot in-context learning achieved the strongest performance (41.00% accuracy, 0.8727 F1 on Bearish). The few-shot base model (41% accuracy) outperformed both the fine-tune and the zero-shot base model. We recommend few-shot prompting over fine-tuning for small models on out-of-domain financial text.
 > * **Local MPS Latency:** All measured latencies (1.369s p50 for base zero-shot vs 0.953s p50 for fine-tune, and 0.687s p50 for few-shot) represent local Apple Silicon Metal Performance Shaders (MPS) unified memory execution, completely offline with zero network transit or cloud API latency.
 > * **Hosted Model Evaluation:** Note: Hosted model evaluation is marked TODO as it requires paid API access. We do not estimate metrics.
 
