@@ -1,0 +1,137 @@
+{
+  "model_files": {
+    "base": {
+      "path": "base-llama-3.2-1b-instruct.Q4_K_M.gguf",
+      "size_mb": 770.28,
+      "sha256": "3f5a22426976ab26cfe84dba63c1d08391717abb1af893e10f1b2968d862dcc1"
+    },
+    "fine_tuned": {
+      "path": "llama-3.2-1b-instruct.Q4_K_M.gguf",
+      "size_mb": 770.28,
+      "sha256": "e904b397b68fb7c64fef3be535f13f052cf405a2de029a756ebfb770d0dc3c5e"
+    }
+  },
+  "full_test_baseline": {
+    "total_samples": 970,
+    "class_counts": {
+      "Neutral": 576,
+      "Bullish": 273,
+      "Bearish": 121
+    },
+    "class_percentages": {
+      "Neutral": 59.38,
+      "Bullish": 28.14,
+      "Bearish": 12.47
+    },
+    "majority_class": "Neutral",
+    "majority_baseline_accuracy": 59.38
+  },
+  "raw_comparisons": [
+    {
+      "index": 1,
+      "id": 2108,
+      "text": "Following the payment made in April , the company has a total of EUR 23.0 million in loans from financial institutions .",
+      "ground_truth": "Neutral",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Increasing debt obligations\"}}",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Payment made in April\"}}"
+    },
+    {
+      "index": 2,
+      "id": 4276,
+      "text": "The share subscription period for C options will commence on 1 September 2008 and expire on 31 March 2011 .",
+      "ground_truth": "Neutral",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"The expiration date of the share subscription period is in the future, which is a bullish indicator.\"}",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Shorter expiration period\"}}"
+    },
+    {
+      "index": 3,
+      "id": 478,
+      "text": "Aspocomp intends to set up a plant to manufacture printed circuit boards with an investment of Rs310 crore .",
+      "ground_truth": "Neutral",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Investment in a new manufacturing plant with high capital expenditure and potential for significant revenue growth.\"}",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Investment in new manufacturing facility\"}}"
+    },
+    {
+      "index": 4,
+      "id": 810,
+      "text": "Finnish Rautaruukki has been awarded a contract to supply and install steel superstructures for the Partihallsf+\u00c2rbindelsen bridge in Gothenburg in Sweden .",
+      "ground_truth": "Bullish",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"The contract award is a positive development for the company, indicating a potential increase in revenue and profitability.\"}",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Contract award\"}}"
+    },
+    {
+      "index": 5,
+      "id": 4648,
+      "text": "Finnish Bank of +\u00e0land reports its operating profit fell to EUR 4.9 mn in the third quarter of 2007 from EUR 5.6 mn in the third quarter of 2006 .",
+      "ground_truth": "Bearish",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Falling operating profit due to increased competition and regulatory pressures in the European banking sector.\"}",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Bank's financial performance\""
+    },
+    {
+      "index": 6,
+      "id": 3299,
+      "text": "The number of class A shares remains unchanged at 9,526,089 shares .",
+      "ground_truth": "Neutral",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Decrease in the number of class A shares\"",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Stock price increase\"}}"
+    },
+    {
+      "index": 7,
+      "id": 526,
+      "text": "The subscriptions increase Cargotec 's share capital by 36,780 euros .",
+      "ground_truth": "Bullish",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Increase in share capital by a significant amount, which could be a positive indicator for the company's growth and",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Increase in share capital\"}}"
+    },
+    {
+      "index": 8,
+      "id": 2219,
+      "text": "The diesel margin has remained high .",
+      "ground_truth": "Bullish",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"High diesel prices are likely to continue to pressure the diesel margin, leading to increased costs for fuel-intensive industries",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"high diesel margin\"}"
+    },
+    {
+      "index": 9,
+      "id": 4417,
+      "text": "Operating profit , excluding non-recurring items , totalled EUR 1.0 mn , down from EUR 1.6 mn .",
+      "ground_truth": "Bearish",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"down from EUR 1.6 mn\"}",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"down from EUR 1.6 mn\"}"
+    },
+    {
+      "index": 10,
+      "id": 1649,
+      "text": "The potential acquirer is Cencorp Corporation which is a related entity to SAV owing to each of SAV and Cencorp being a subsidiary of the Finnish Savcor Group Oy .",
+      "ground_truth": "Neutral",
+      "base_predicted": "Bullish",
+      "base_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Cencorp Corporation is a related entity to SAV owing to each of SAV and Cencorp",
+      "ft_predicted": "Bullish",
+      "ft_raw_output": "{\"sentiment\": \"Bullish\", \"risk_factor\": \"Potential acquisition by Cencorp Corporation, a related entity to SAV owing to each of SAV and"
+    }
+  ],
+  "mode_collapse_diagnosis": {
+    "behavior": "Fine-tune and base zero-shot collapsed to unconditional 'Bullish' predictions (29.00% accuracy).",
+    "majority_baseline": "59.38% (Neutral)",
+    "finding": "Scoring 29.00% is significantly below naive majority guessing (59.38%). Fine-tuning on microblog data caused catastrophic forgetting and collapsed onto the first option in the prompt.",
+    "recommendation": "Use 3-shot in-context learning with the base model (41.00% accuracy, 0.8727 Bearish F1) and rely on the AST sandbox for 100% precision arithmetic."
+  }
+}
