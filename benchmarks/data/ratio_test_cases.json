@@ -1,0 +1,460 @@
+[
+  {
+    "id": 1,
+    "company": "Titan Semi",
+    "ratio_name": "Debt-to-Equity",
+    "formula": "debt / equity",
+    "variables": {
+      "debt": 48.72,
+      "equity": 31.45
+    },
+    "expected_value": 1.5491,
+    "expected_rounded_2dp": 1.55,
+    "question": "Titan Semi reports Total Debt of $48.72B and Shareholders Equity of $31.45B. Calculate the Debt-to-Equity ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 2,
+    "company": "Apex Cloud",
+    "ratio_name": "Debt-to-Equity",
+    "formula": "debt / equity",
+    "variables": {
+      "debt": 14.2,
+      "equity": 28.5
+    },
+    "expected_value": 0.4982,
+    "expected_rounded_2dp": 0.5,
+    "question": "Apex Cloud reports Total Debt of $14.20B and Shareholders Equity of $28.50B. Calculate the Debt-to-Equity ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 3,
+    "company": "Nexus Energy",
+    "ratio_name": "Debt-to-Equity",
+    "formula": "debt / equity",
+    "variables": {
+      "debt": 85.6,
+      "equity": 42.1
+    },
+    "expected_value": 2.0333,
+    "expected_rounded_2dp": 2.03,
+    "question": "Nexus Energy reports Total Debt of $85.60B and Shareholders Equity of $42.10B. Calculate the Debt-to-Equity ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 4,
+    "company": "Vanguard Health",
+    "ratio_name": "Debt-to-Equity",
+    "formula": "debt / equity",
+    "variables": {
+      "debt": 6.84,
+      "equity": 18.25
+    },
+    "expected_value": 0.3748,
+    "expected_rounded_2dp": 0.37,
+    "question": "Vanguard Health reports Total Debt of $6.84B and Shareholders Equity of $18.25B. Calculate the Debt-to-Equity ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 5,
+    "company": "Omni Retail",
+    "ratio_name": "Debt-to-Equity",
+    "formula": "debt / equity",
+    "variables": {
+      "debt": 33.15,
+      "equity": 11.8
+    },
+    "expected_value": 2.8093,
+    "expected_rounded_2dp": 2.81,
+    "question": "Omni Retail reports Total Debt of $33.15B and Shareholders Equity of $11.80B. Calculate the Debt-to-Equity ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 6,
+    "company": "CyberCorp",
+    "ratio_name": "Net Margin",
+    "formula": "net_income / revenue",
+    "variables": {
+      "net_income": 8.45,
+      "revenue": 45.2
+    },
+    "expected_value": 0.1869,
+    "expected_rounded_2dp": 0.19,
+    "question": "CyberCorp generated $8.45B in Net Income on $45.20B in Revenue. Calculate the Net Margin ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 7,
+    "company": "BioPharma Labs",
+    "ratio_name": "Net Margin",
+    "formula": "net_income / revenue",
+    "variables": {
+      "net_income": 3.12,
+      "revenue": 19.8
+    },
+    "expected_value": 0.1576,
+    "expected_rounded_2dp": 0.16,
+    "question": "BioPharma Labs posted Net Income of $3.12B and Total Revenue of $19.80B. Calculate the Net Margin ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 8,
+    "company": "Starlight Media",
+    "ratio_name": "Net Margin",
+    "formula": "net_income / revenue",
+    "variables": {
+      "net_income": 1.25,
+      "revenue": 14.6
+    },
+    "expected_value": 0.0856,
+    "expected_rounded_2dp": 0.09,
+    "question": "Starlight Media reports $1.25B Net Income on $14.60B Revenue. Calculate the Net Margin ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 9,
+    "company": "Quantum Dynamics",
+    "ratio_name": "Net Margin",
+    "formula": "net_income / revenue",
+    "variables": {
+      "net_income": 12.8,
+      "revenue": 52.4
+    },
+    "expected_value": 0.2443,
+    "expected_rounded_2dp": 0.24,
+    "question": "Quantum Dynamics generated Net Income of $12.80B on $52.40B Total Revenue. Calculate the Net Margin ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 10,
+    "company": "Horizon Logistics",
+    "ratio_name": "Net Margin",
+    "formula": "net_income / revenue",
+    "variables": {
+      "net_income": 0.88,
+      "revenue": 22.1
+    },
+    "expected_value": 0.0398,
+    "expected_rounded_2dp": 0.04,
+    "question": "Horizon Logistics reports $0.88B in Net Income from $22.10B in Revenue. Calculate the Net Margin ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 11,
+    "company": "AeroTech",
+    "ratio_name": "ROIC",
+    "formula": "operating_income / equity",
+    "variables": {
+      "operating_income": 7.35,
+      "equity": 24.5
+    },
+    "expected_value": 0.3,
+    "expected_rounded_2dp": 0.3,
+    "question": "AeroTech reports Operating Income of $7.35B and Shareholders Equity of $24.50B. Calculate ROIC. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 12,
+    "company": "Solaris Clean",
+    "ratio_name": "ROIC",
+    "formula": "operating_income / equity",
+    "variables": {
+      "operating_income": 2.1,
+      "equity": 15.0
+    },
+    "expected_value": 0.14,
+    "expected_rounded_2dp": 0.14,
+    "question": "Solaris Clean posted Operating Income of $2.10B against Equity of $15.00B. Calculate ROIC. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 13,
+    "company": "Matrix Financial",
+    "ratio_name": "ROIC",
+    "formula": "operating_income / equity",
+    "variables": {
+      "operating_income": 11.4,
+      "equity": 38.0
+    },
+    "expected_value": 0.3,
+    "expected_rounded_2dp": 0.3,
+    "question": "Matrix Financial shows Operating Income of $11.40B and Equity of $38.00B. Calculate ROIC. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 14,
+    "company": "Delta Industrial",
+    "ratio_name": "ROIC",
+    "formula": "operating_income / equity",
+    "variables": {
+      "operating_income": 4.62,
+      "equity": 21.0
+    },
+    "expected_value": 0.22,
+    "expected_rounded_2dp": 0.22,
+    "question": "Delta Industrial reports Operating Income of $4.62B with Equity of $21.00B. Calculate ROIC. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 15,
+    "company": "Beacon Wireless",
+    "ratio_name": "Interest Coverage",
+    "formula": "ebit / interest_expense",
+    "variables": {
+      "ebit": 16.5,
+      "interest_expense": 2.75
+    },
+    "expected_value": 6.0,
+    "expected_rounded_2dp": 6.0,
+    "question": "Beacon Wireless has EBIT of $16.50B and Interest Expense of $2.75B. Calculate the Interest Coverage ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 16,
+    "company": "Summit Materials",
+    "ratio_name": "Interest Coverage",
+    "formula": "ebit / interest_expense",
+    "variables": {
+      "ebit": 5.4,
+      "interest_expense": 1.8
+    },
+    "expected_value": 3.0,
+    "expected_rounded_2dp": 3.0,
+    "question": "Summit Materials reports EBIT of $5.40B and Interest Expense of $1.80B. Calculate the Interest Coverage ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 17,
+    "company": "Echo Automotive",
+    "ratio_name": "Interest Coverage",
+    "formula": "ebit / interest_expense",
+    "variables": {
+      "ebit": 9.2,
+      "interest_expense": 3.4
+    },
+    "expected_value": 2.7059,
+    "expected_rounded_2dp": 2.71,
+    "question": "Echo Automotive has EBIT of $9.20B and Interest Expense of $3.40B. Calculate the Interest Coverage ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 18,
+    "company": "Pinnacle Food",
+    "ratio_name": "Interest Coverage",
+    "formula": "ebit / interest_expense",
+    "variables": {
+      "ebit": 3.85,
+      "interest_expense": 0.7
+    },
+    "expected_value": 5.5,
+    "expected_rounded_2dp": 5.5,
+    "question": "Pinnacle Food generated EBIT of $3.85B with Interest Expense of $0.70B. Calculate the Interest Coverage ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 19,
+    "company": "Nova Pharma",
+    "ratio_name": "Current Ratio",
+    "formula": "current_assets / current_liabilities",
+    "variables": {
+      "current_assets": 18.9,
+      "current_liabilities": 9.45
+    },
+    "expected_value": 2.0,
+    "expected_rounded_2dp": 2.0,
+    "question": "Nova Pharma reports Current Assets of $18.90B and Current Liabilities of $9.45B. Calculate the Current Ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 20,
+    "company": "Frontier Software",
+    "ratio_name": "Current Ratio",
+    "formula": "current_assets / current_liabilities",
+    "variables": {
+      "current_assets": 24.6,
+      "current_liabilities": 8.2
+    },
+    "expected_value": 3.0,
+    "expected_rounded_2dp": 3.0,
+    "question": "Frontier Software has Current Assets of $24.60B and Current Liabilities of $8.20B. Calculate the Current Ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 21,
+    "company": "Sierra Mining",
+    "ratio_name": "Current Ratio",
+    "formula": "current_assets / current_liabilities",
+    "variables": {
+      "current_assets": 12.3,
+      "current_liabilities": 15.0
+    },
+    "expected_value": 0.82,
+    "expected_rounded_2dp": 0.82,
+    "question": "Sierra Mining shows Current Assets of $12.30B and Current Liabilities of $15.00B. Calculate the Current Ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 22,
+    "company": "Crestview Living",
+    "ratio_name": "Current Ratio",
+    "formula": "current_assets / current_liabilities",
+    "variables": {
+      "current_assets": 7.8,
+      "current_liabilities": 5.2
+    },
+    "expected_value": 1.5,
+    "expected_rounded_2dp": 1.5,
+    "question": "Crestview Living reports Current Assets of $7.80B and Current Liabilities of $5.20B. Calculate the Current Ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 23,
+    "company": "Vortex Consumer",
+    "ratio_name": "Quick Ratio",
+    "formula": "(current_assets - inventory) / current_liabilities",
+    "variables": {
+      "current_assets": 22.5,
+      "inventory": 7.5,
+      "current_liabilities": 12.0
+    },
+    "expected_value": 1.25,
+    "expected_rounded_2dp": 1.25,
+    "question": "Vortex Consumer reports Current Assets of $22.50B, Inventory of $7.50B, and Current Liabilities of $12.00B. Calculate the Quick Ratio ((current_assets - inventory) / current_liabilities). Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 24,
+    "company": "Pacific Hardware",
+    "ratio_name": "Quick Ratio",
+    "formula": "(current_assets - inventory) / current_liabilities",
+    "variables": {
+      "current_assets": 15.6,
+      "inventory": 6.2,
+      "current_liabilities": 8.0
+    },
+    "expected_value": 1.175,
+    "expected_rounded_2dp": 1.17,
+    "question": "Pacific Hardware has Current Assets of $15.60B, Inventory of $6.20B, and Current Liabilities of $8.00B. Calculate the Quick Ratio ((current_assets - inventory) / current_liabilities). Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 25,
+    "company": "Atlas Heavy",
+    "ratio_name": "Quick Ratio",
+    "formula": "(current_assets - inventory) / current_liabilities",
+    "variables": {
+      "current_assets": 34.0,
+      "inventory": 14.5,
+      "current_liabilities": 18.0
+    },
+    "expected_value": 1.0833,
+    "expected_rounded_2dp": 1.08,
+    "question": "Atlas Heavy reports Current Assets of $34.00B, Inventory of $14.50B, and Current Liabilities of $18.00B. Calculate the Quick Ratio ((current_assets - inventory) / current_liabilities). Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 26,
+    "company": "Keystone Real Estate",
+    "ratio_name": "Debt-to-Assets",
+    "formula": "debt / total_assets",
+    "variables": {
+      "debt": 64.2,
+      "total_assets": 98.5
+    },
+    "expected_value": 0.6518,
+    "expected_rounded_2dp": 0.65,
+    "question": "Keystone Real Estate reports Total Debt of $64.20B and Total Assets of $98.50B. Calculate the Debt-to-Assets ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 27,
+    "company": "Silverline Transport",
+    "ratio_name": "Debt-to-Assets",
+    "formula": "debt / total_assets",
+    "variables": {
+      "debt": 18.75,
+      "total_assets": 45.0
+    },
+    "expected_value": 0.4167,
+    "expected_rounded_2dp": 0.42,
+    "question": "Silverline Transport has Total Debt of $18.75B and Total Assets of $45.00B. Calculate the Debt-to-Assets ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 28,
+    "company": "Orion Biotech",
+    "ratio_name": "Debt-to-Assets",
+    "formula": "debt / total_assets",
+    "variables": {
+      "debt": 5.4,
+      "total_assets": 27.0
+    },
+    "expected_value": 0.2,
+    "expected_rounded_2dp": 0.2,
+    "question": "Orion Biotech has Total Debt of $5.40B and Total Assets of $27.00B. Calculate the Debt-to-Assets ratio. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 29,
+    "company": "Prism Capital",
+    "ratio_name": "Equity Multiplier",
+    "formula": "total_assets / equity",
+    "variables": {
+      "total_assets": 112.0,
+      "equity": 32.0
+    },
+    "expected_value": 3.5,
+    "expected_rounded_2dp": 3.5,
+    "question": "Prism Capital reports Total Assets of $112.00B and Shareholders Equity of $32.00B. Calculate the Equity Multiplier (total_assets / equity). Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 30,
+    "company": "Zenith Banking",
+    "ratio_name": "Equity Multiplier",
+    "formula": "total_assets / equity",
+    "variables": {
+      "total_assets": 245.5,
+      "equity": 49.1
+    },
+    "expected_value": 5.0,
+    "expected_rounded_2dp": 5.0,
+    "question": "Zenith Banking reports Total Assets of $245.50B and Shareholders Equity of $49.10B. Calculate the Equity Multiplier (total_assets / equity). Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 31,
+    "company": "Cobalt Cloud",
+    "ratio_name": "Operating Margin",
+    "formula": "operating_income / revenue",
+    "variables": {
+      "operating_income": 9.6,
+      "revenue": 32.0
+    },
+    "expected_value": 0.3,
+    "expected_rounded_2dp": 0.3,
+    "question": "Cobalt Cloud earned Operating Income of $9.60B on Revenue of $32.00B. Calculate Operating Margin. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 32,
+    "company": "Radiant Energy",
+    "ratio_name": "Operating Margin",
+    "formula": "operating_income / revenue",
+    "variables": {
+      "operating_income": 4.8,
+      "revenue": 24.0
+    },
+    "expected_value": 0.2,
+    "expected_rounded_2dp": 0.2,
+    "question": "Radiant Energy reports Operating Income of $4.80B on Revenue of $24.00B. Calculate Operating Margin. Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 33,
+    "company": "Global Payments",
+    "ratio_name": "Return on Assets",
+    "formula": "net_income / total_assets",
+    "variables": {
+      "net_income": 4.2,
+      "total_assets": 42.0
+    },
+    "expected_value": 0.1,
+    "expected_rounded_2dp": 0.1,
+    "question": "Global Payments earned Net Income of $4.20B on Total Assets of $42.00B. Calculate Return on Assets (ROA). Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 34,
+    "company": "Meridian Health",
+    "ratio_name": "Return on Assets",
+    "formula": "net_income / total_assets",
+    "variables": {
+      "net_income": 2.85,
+      "total_assets": 38.0
+    },
+    "expected_value": 0.075,
+    "expected_rounded_2dp": 0.07,
+    "question": "Meridian Health posted Net Income of $2.85B on Total Assets of $38.00B. Calculate Return on Assets (ROA). Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  },
+  {
+    "id": 35,
+    "company": "Astra Robotics",
+    "ratio_name": "Return on Assets",
+    "formula": "net_income / total_assets",
+    "variables": {
+      "net_income": 7.5,
+      "total_assets": 50.0
+    },
+    "expected_value": 0.15,
+    "expected_rounded_2dp": 0.15,
+    "question": "Astra Robotics reports Net Income of $7.50B on Total Assets of $50.00B. Calculate Return on Assets (ROA). Give ONLY the numerical result rounded to two decimal places (e.g. 1.25)."
+  }
+]
