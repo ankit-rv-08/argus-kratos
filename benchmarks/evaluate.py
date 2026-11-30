@@ -170,7 +170,7 @@ def evaluate_model(
         t0 = time.perf_counter()
         resp = llm(
             prompt,
-            max_tokens=40,
+            max_tokens=35,
             temperature=0.1,
             stop=["<|eot_id|>", "<|im_end|>", "\n\n"],
         )
