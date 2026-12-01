@@ -12,7 +12,7 @@ Argus-Kratos is a hybrid, edge-accelerated financial intelligence platform. It p
 Financial analysis requires zero tolerance for mathematical hallucinations, while market sentiment extraction demands nuanced qualitative reasoning. Argus-Kratos resolves this duality by decoupling arithmetic into an isolated **AST (Abstract Syntax Tree)** execution sandbox while offloading risk vector classification to an on-device, 4-bit quantized edge SLM.
 
 > **Key Finding / Resume Highlight:**
-> Demonstrated that few-shot in-context learning (41% acc) outperforms QLoRA fine-tuning (29% acc) on out-of-domain financial text, while a deterministic AST sandbox achieves 100% arithmetic precision vs. 20% for LLM-only math.
+> Demonstrated that few-shot in-context learning (41% acc) outperforms QLoRA fine-tuning (29% acc) on out-of-domain financial text, while an end-to-end AST tool-calling pipeline achieves 54.3% accuracy (0.00 median absolute error) vs. 5.7% accuracy (2.00 median absolute error) for LLM-only math.
 
 ---
 
@@ -144,16 +144,37 @@ Actual Bullish            0                   0                  58
 
 ### 5. Eliminating Arithmetic Hallucinations with Deterministic AST
 
-To demonstrate why financial AI requires tool-calling architectures, we benchmarked Llama-3.2-1B directly against a deterministic Python AST sandbox on 35 capital-structure ratio calculations. The LLM hallucinated arithmetic in 80% of cases (471% MAPE), while the AST sandbox achieved 100% precision in 0.011ms. This proves that generative models must be decoupled from deterministic math in enterprise systems.
+To demonstrate why financial AI requires tool-calling architectures, we benchmarked Base `Llama-3.2-1B-Instruct` end-to-end on 35 capital-structure ratio questions (after 2 warmup passes): comparing **End-to-End Tool-Calling** (where the model reads the prose, chooses the arithmetic formula and variables as a JSON tool call, and executes it inside `calculator.py`) against **LLM-Only Arithmetic** (mental math without tools).
 
-> **Key Arithmetic Benchmark Result:** LLM hallucinated 80% of arithmetic; AST achieved 100%.
+| Execution Engine | Exact Accuracy (±0.02) | Median Absolute Error | Valid Tool Execution | p50 Latency | p95 Latency |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **End-to-End Tool-Calling (`Base Llama-3.2-1B` → AST Sandbox)** | **54.3%** *(19/35)* | **0.00** | 65.7% *(23/35)* | 1.584 s | 2.079 s |
+| **Base Llama-3.2-1B-Instruct (LLM-Only Arithmetic)** | **5.7%** *(2/35)* | **2.00** | — | **0.296 s** | **0.781 s** |
 
-| Execution Engine | Exact Accuracy (±0.02) | Mean Absolute % Error (MAPE) | Mean Latency | Arithmetic Hallucinations |
-| :--- | :--- | :--- | :--- | :--- |
-| **Argus AST Sandbox (`calculator.py`)** | **100.0%** | **0.00%** | **0.011 ms** | **0.0%** *(AST achieved 100% precision)* |
-| **Llama-3.2-1B-Instruct (LLM-Only Arithmetic)** | **20.0%** | **471.31%** | **268.0 ms** | **80.0%** *(LLM hallucinated 80% of arithmetic)* |
+*Note: Direct AST execution (`calculator.py`) on known variables adds ~0.005 ms p50 latency and guarantees deterministic arithmetic once valid arguments are passed; end-to-end accuracy is bounded by the 1B model's tool-call formatting and parameter extraction.*
 
-*Result: LLM hallucinated 80% of arithmetic; AST achieved 100%.*
+#### End-to-End Tool-Calling Failure Breakdown (16 Failed Cases)
+
+All 16 failures from the 35-case end-to-end tool-calling run fall into three explicit categories: **Wrong Variable** (12 cases: spaces or mismatched keys rejected by the Python AST `Name` parser), **Wrong Scale** (2 cases: dropped/misread billion-to-unit zeros), and **Wrong Formula** (2 cases: omitted grouping parentheses in Quick Ratio):
+
+| ID | Ratio | Failure Type | Expected | AST Got | Raw Model JSON Tool Call |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **2** | Debt-to-Equity | Wrong Scale | 0.50 | 4.98 | `{"expression": "debt / equity", "variables": {"debt": 1420000000, "equity": 285000000}}` |
+| **11** | ROIC | Wrong Variable | 0.30 | *Syntax Error* | `{"expression": "operating income / shareholders equity", "variables": {"operating income": 7.35, "shareholders equity": 24.50}}` |
+| **12** | ROIC | Wrong Variable | 0.14 | *Syntax Error* | `{"expression": "operating income / equity", "variables": {"operating income": 2.10, "equity": 15.00}}` |
+| **13** | ROIC | Wrong Variable | 0.30 | *Syntax Error* | `{"expression": "operating income / equity", "variables": {"operating income": 11.40, "equity": 38.00}}` |
+| **14** | ROIC | Wrong Variable | 0.22 | *Syntax Error* | `{"expression": "operating income / equity", "variables": {"operating income": 4620, "equity": 2100}}` |
+| **15** | Interest Coverage | Wrong Variable | 6.00 | *Syntax Error* | `{"expression": "EBIT / Interest Expense", "variables": {"EBIT": 16.50, "Interest Expense": 2.75}}` |
+| **16** | Interest Coverage | Wrong Variable | 3.00 | *Syntax Error* | `{"expression": "EBIT / Interest Expense", "variables": {"EBIT": 5.40, "Interest Expense": 1.80}}` |
+| **17** | Interest Coverage | Wrong Variable | 2.71 | *Syntax Error* | `{"expression": "EBIT / Interest Expense", "variables": {"EBIT": 9.20, "Interest Expense": 3.40}}` |
+| **18** | Interest Coverage | Wrong Variable | 5.50 | *Syntax Error* | `{"expression": "EBIT / Interest Expense", "variables": {"EBIT": 3.85, "Interest Expense": 0.70}}` |
+| **20** | Current Ratio | Wrong Scale | 3.00 | 3.03 | `{"expression": "assets / liabilities", "variables": {"assets": 246000000, "liabilities": 81200000}}` |
+| **23** | Quick Ratio | Wrong Formula | 1.25 | 21.88 | `{"expression": "current_assets - inventory / current_liabilities", "variables": {"current_assets": 22.50, "inventory": 7.50, "current_liabilities": 12.00}}` |
+| **24** | Quick Ratio | Wrong Variable | 1.17 | *Syntax Error* | `{"expression": "Assets - Inventory / Current Liabilities", "variables": {"Assets": "15.60", "Inventory": "6.20", "Current Liabilities": "8.00"}}` |
+| **25** | Quick Ratio | Wrong Formula | 1.08 | 33.19 | `{"expression": "assets - inventory / liabilities", "variables": {"assets": "34.00", "inventory": "14.50", "liabilities": "18.00"}}` |
+| **31** | Operating Margin | Wrong Variable | 0.30 | *Syntax Error* | `{"expression": "operating income / revenue", "variables": {"operating income": 9.60, "revenue": 32.00}}` |
+| **32** | Operating Margin | Wrong Variable | 0.20 | *Syntax Error* | `{"expression": "operating income / revenue", "variables": {"operating income": 4.80, "revenue": 24.00}}` |
+| **33** | Return on Assets | Wrong Variable | 0.10 | *Syntax Error* | `{"expression": "Global Payments Net Income / Total Assets", "variables": {"net_income": 4.20, "total_assets": 42.00}}` |
 
 ---
 

@@ -1,21 +1,34 @@
 {
   "benchmark_name": "Capital Structure Ratio Arithmetic Benchmark (35 cases)",
   "sample_count": 35,
+  "warmup_runs": 2,
   "ast_sandbox": {
-    "engine": "Argus AST Sandbox (calculator.py)",
+    "engine": "Argus AST Sandbox Direct (calculator.py)",
     "accuracy": 1.0,
     "mape": 0.0,
-    "mean_latency_ms": 0.0115,
-    "cost_per_query": "$0.00",
-    "hallucination_rate": "0.0%"
+    "mean_latency_ms": 0.0056,
+    "p50_latency_ms": 0.0051,
+    "p95_latency_ms": 0.0094,
+    "cost_per_1k_queries": "$0.00"
+  },
+  "e2e_tool_calling_ast": {
+    "engine": "End-to-End Tool-Calling (Base Llama-3.2-1B + AST Sandbox)",
+    "accuracy": 0.5429,
+    "tool_execution_rate": 0.6571,
+    "mape": 192.03,
+    "mean_latency_s": 1.6122,
+    "p50_latency_s": 1.5844,
+    "p95_latency_s": 2.0788,
+    "cost_per_1k_queries": "$0.00"
   },
   "llm_only_arithmetic": {
-    "engine": "Llama-3.2-1B-Instruct (LLM-Only Arithmetic)",
-    "accuracy": 0.2,
-    "mape": 471.31,
-    "mean_latency_s": 0.2681,
-    "cost_per_query": "$0.00",
-    "hallucination_rate": "80.0%"
+    "engine": "Base Llama-3.2-1B-Instruct (LLM-Only Arithmetic)",
+    "accuracy": 0.0571,
+    "mape": 1111.05,
+    "mean_latency_s": 0.4217,
+    "p50_latency_s": 0.2963,
+    "p95_latency_s": 0.781,
+    "cost_per_1k_queries": "$0.00"
   },
   "detailed_results": {
     "ast_sandbox": [
@@ -27,7 +40,7 @@
         "expected_value": 1.5491,
         "ast_output": 1.5491,
         "is_correct": true,
-        "latency_s": 0.0001637090026633814
+        "latency_s": 6.624992238357663e-06
       },
       {
         "id": 2,
@@ -37,7 +50,7 @@
         "expected_value": 0.4982,
         "ast_output": 0.4982,
         "is_correct": true,
-        "latency_s": 1.5166995581239462e-05
+        "latency_s": 6.250018486753106e-06
       },
       {
         "id": 3,
@@ -47,7 +60,7 @@
         "expected_value": 2.0333,
         "ast_output": 2.0333,
         "is_correct": true,
-        "latency_s": 9.125011274591088e-06
+        "latency_s": 5.208014044910669e-06
       },
       {
         "id": 4,
@@ -57,7 +70,7 @@
         "expected_value": 0.3748,
         "ast_output": 0.3748,
         "is_correct": true,
-        "latency_s": 6.624992238357663e-06
+        "latency_s": 4.958012141287327e-06
       },
       {
         "id": 5,
@@ -67,7 +80,7 @@
         "expected_value": 2.8093,
         "ast_output": 2.8093,
         "is_correct": true,
-        "latency_s": 5.8340083342045546e-06
+        "latency_s": 5.041016265749931e-06
       },
       {
         "id": 6,
@@ -77,7 +90,7 @@
         "expected_value": 0.1869,
         "ast_output": 0.1869,
         "is_correct": true,
-        "latency_s": 8.040995453484356e-06
+        "latency_s": 5.5419804994016886e-06
       },
       {
         "id": 7,
@@ -87,7 +100,7 @@
         "expected_value": 0.1576,
         "ast_output": 0.1576,
         "is_correct": true,
-        "latency_s": 6.250003934837878e-06
+        "latency_s": 5.417008651420474e-06
       },
       {
         "id": 8,
@@ -97,7 +110,7 @@
         "expected_value": 0.0856,
         "ast_output": 0.0856,
         "is_correct": true,
-        "latency_s": 7.6669966802001e-06
+        "latency_s": 4.542001988738775e-06
       },
       {
         "id": 9,
@@ -107,7 +120,7 @@
         "expected_value": 0.2443,
         "ast_output": 0.2443,
         "is_correct": true,
-        "latency_s": 6.166010280139744e-06
+        "latency_s": 4.832982085645199e-06
       },
       {
         "id": 10,
@@ -117,7 +130,7 @@
         "expected_value": 0.0398,
         "ast_output": 0.0398,
         "is_correct": true,
-        "latency_s": 5.583002348430455e-06
+        "latency_s": 4.958012141287327e-06
       },
       {
         "id": 11,
@@ -127,7 +140,7 @@
         "expected_value": 0.3,
         "ast_output": 0.3,
         "is_correct": true,
-        "latency_s": 6.2920007621869445e-06
+        "latency_s": 5.417008651420474e-06
       },
       {
         "id": 12,
@@ -137,7 +150,7 @@
         "expected_value": 0.14,
         "ast_output": 0.14,
         "is_correct": true,
-        "latency_s": 6.084010237827897e-06
+        "latency_s": 5.0000089686363935e-06
       },
       {
         "id": 13,
@@ -147,7 +160,7 @@
         "expected_value": 0.3,
         "ast_output": 0.3,
         "is_correct": true,
-        "latency_s": 5.582987796515226e-06
+        "latency_s": 5.583016900345683e-06
       },
       {
         "id": 14,
@@ -157,7 +170,7 @@
         "expected_value": 0.22,
         "ast_output": 0.22,
         "is_correct": true,
-        "latency_s": 5.583991878665984e-06
+        "latency_s": 5.249981768429279e-06
       },
       {
         "id": 15,
@@ -167,7 +180,7 @@
         "expected_value": 6.0,
         "ast_output": 6.0,
         "is_correct": true,
-        "latency_s": 6.542002665810287e-06
+        "latency_s": 5.624984623864293e-06
       },
       {
         "id": 16,
@@ -177,7 +190,7 @@
         "expected_value": 3.0,
         "ast_output": 3.0,
         "is_correct": true,
-        "latency_s": 5.915993824601173e-06
+        "latency_s": 4.791014362126589e-06
       },
       {
         "id": 17,
@@ -187,7 +200,7 @@
         "expected_value": 2.7059,
         "ast_output": 2.7059,
         "is_correct": true,
-        "latency_s": 5.542009603232145e-06
+        "latency_s": 5.040987161919475e-06
       },
       {
         "id": 18,
@@ -197,7 +210,7 @@
         "expected_value": 5.5,
         "ast_output": 5.5,
         "is_correct": true,
-        "latency_s": 6.208007107488811e-06
+        "latency_s": 4.8340007197111845e-06
       },
       {
         "id": 19,
@@ -207,7 +220,7 @@
         "expected_value": 2.0,
         "ast_output": 2.0,
         "is_correct": true,
-        "latency_s": 8.41599830891937e-06
+        "latency_s": 5.459005478769541e-06
       },
       {
         "id": 20,
@@ -217,7 +230,7 @@
         "expected_value": 3.0,
         "ast_output": 3.0,
         "is_correct": true,
-        "latency_s": 5.833004252053797e-06
+        "latency_s": 4.832982085645199e-06
       },
       {
         "id": 21,
@@ -227,7 +240,7 @@
         "expected_value": 0.82,
         "ast_output": 0.82,
         "is_correct": true,
-        "latency_s": 5.916008376516402e-06
+        "latency_s": 5.0000089686363935e-06
       },
       {
         "id": 22,
@@ -237,7 +250,7 @@
         "expected_value": 1.5,
         "ast_output": 1.5,
         "is_correct": true,
-        "latency_s": 5.9580052038654685e-06
+        "latency_s": 5.082983989268541e-06
       },
       {
         "id": 23,
@@ -247,7 +260,7 @@
         "expected_value": 1.25,
         "ast_output": 1.25,
         "is_correct": true,
-        "latency_s": 1.2666991096921265e-05
+        "latency_s": 1.1041003745049238e-05
       },
       {
         "id": 24,
@@ -257,7 +270,7 @@
         "expected_value": 1.175,
         "ast_output": 1.175,
         "is_correct": true,
-        "latency_s": 9.916999260894954e-06
+        "latency_s": 1.0832998668774962e-05
       },
       {
         "id": 25,
@@ -267,7 +280,7 @@
         "expected_value": 1.0833,
         "ast_output": 1.0833,
         "is_correct": true,
-        "latency_s": 9.249997674487531e-06
+        "latency_s": 8.833012543618679e-06
       },
       {
         "id": 26,
@@ -277,7 +290,7 @@
         "expected_value": 0.6518,
         "ast_output": 0.6518,
         "is_correct": true,
-        "latency_s": 8.457995136268437e-06
+        "latency_s": 6.207992555573583e-06
       },
       {
         "id": 27,
@@ -287,7 +300,7 @@
         "expected_value": 0.4167,
         "ast_output": 0.4167,
         "is_correct": true,
-        "latency_s": 6.165995728224516e-06
+        "latency_s": 5.209003575146198e-06
       },
       {
         "id": 28,
@@ -297,7 +310,7 @@
         "expected_value": 0.2,
         "ast_output": 0.2,
         "is_correct": true,
-        "latency_s": 5.750000127591193e-06
+        "latency_s": 5.04200579598546e-06
       },
       {
         "id": 29,
@@ -307,7 +320,7 @@
         "expected_value": 3.5,
         "ast_output": 3.5,
         "is_correct": true,
-        "latency_s": 6.250003934837878e-06
+        "latency_s": 5.124980816617608e-06
       },
       {
         "id": 30,
@@ -317,7 +330,7 @@
         "expected_value": 5.0,
         "ast_output": 5.0,
         "is_correct": true,
-        "latency_s": 5.916997906751931e-06
+        "latency_s": 4.791014362126589e-06
       },
       {
         "id": 31,
@@ -327,7 +340,7 @@
         "expected_value": 0.3,
         "ast_output": 0.3,
         "is_correct": true,
-        "latency_s": 6.165995728224516e-06
+        "latency_s": 5.165988113731146e-06
       },
       {
         "id": 32,
@@ -337,7 +350,7 @@
         "expected_value": 0.2,
         "ast_output": 0.2,
         "is_correct": true,
-        "latency_s": 5.6249991757795215e-06
+        "latency_s": 5.3340045269578695e-06
       },
       {
         "id": 33,
@@ -347,7 +360,7 @@
         "expected_value": 0.1,
         "ast_output": 0.1,
         "is_correct": true,
-        "latency_s": 5.875001079402864e-06
+        "latency_s": 4.958012141287327e-06
       },
       {
         "id": 34,
@@ -357,7 +370,7 @@
         "expected_value": 0.075,
         "ast_output": 0.075,
         "is_correct": true,
-        "latency_s": 5.541995051316917e-06
+        "latency_s": 4.832982085645199e-06
       },
       {
         "id": 35,
@@ -367,7 +380,712 @@
         "expected_value": 0.15,
         "ast_output": 0.15,
         "is_correct": true,
-        "latency_s": 5.707988748326898e-06
+        "latency_s": 4.875008016824722e-06
+      }
+    ],
+    "e2e_tool_calling_ast": [
+      {
+        "id": 1,
+        "company": "Titan Semi",
+        "ratio_name": "Debt-to-Equity",
+        "question": "Titan Semi reports Total Debt of $48.72B and Shareholders Equity of $31.45B. Calculate the Debt-to-Equity ratio.",
+        "expected_rounded_2dp": 1.55,
+        "llm_raw_tool_call": "{\"expression\": \"debt / equity\", \"variables\": {\"debt\": \"48.72\", \"equity\": \"31.45\"}}",
+        "parsed_tool_call": {
+          "expression": "debt / equity",
+          "variables": {
+            "debt": "48.72",
+            "equity": "31.45"
+          }
+        },
+        "ast_executed_value": 1.55,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.9563
+      },
+      {
+        "id": 2,
+        "company": "Apex Cloud",
+        "ratio_name": "Debt-to-Equity",
+        "question": "Apex Cloud reports Total Debt of $14.20B and Shareholders Equity of $28.50B. Calculate the Debt-to-Equity ratio.",
+        "expected_rounded_2dp": 0.5,
+        "llm_raw_tool_call": "{\"expression\": \"debt / equity\", \"variables\": {\"debt\": 1420000000, \"equity\": 285000000}}",
+        "parsed_tool_call": {
+          "expression": "debt / equity",
+          "variables": {
+            "debt": 1420000000,
+            "equity": 285000000
+          }
+        },
+        "ast_executed_value": 4.98,
+        "tool_error": null,
+        "is_correct": false,
+        "abs_error": 4.48,
+        "latency_s": 1.5834
+      },
+      {
+        "id": 3,
+        "company": "Nexus Energy",
+        "ratio_name": "Debt-to-Equity",
+        "question": "Nexus Energy reports Total Debt of $85.60B and Shareholders Equity of $42.10B. Calculate the Debt-to-Equity ratio.",
+        "expected_rounded_2dp": 2.03,
+        "llm_raw_tool_call": "{\"expression\": \"debt / equity\", \"variables\": {\"debt\": 85.60, \"equity\": 42.10}}",
+        "parsed_tool_call": {
+          "expression": "debt / equity",
+          "variables": {
+            "debt": 85.6,
+            "equity": 42.1
+          }
+        },
+        "ast_executed_value": 2.03,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.2443
+      },
+      {
+        "id": 4,
+        "company": "Vanguard Health",
+        "ratio_name": "Debt-to-Equity",
+        "question": "Vanguard Health reports Total Debt of $6.84B and Shareholders Equity of $18.25B. Calculate the Debt-to-Equity ratio.",
+        "expected_rounded_2dp": 0.37,
+        "llm_raw_tool_call": "{\"expression\": \"debt / equity\", \"variables\": {\"debt\": \"6.84\", \"equity\": \"18.25\"}}",
+        "parsed_tool_call": {
+          "expression": "debt / equity",
+          "variables": {
+            "debt": "6.84",
+            "equity": "18.25"
+          }
+        },
+        "ast_executed_value": 0.37,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.1891
+      },
+      {
+        "id": 5,
+        "company": "Omni Retail",
+        "ratio_name": "Debt-to-Equity",
+        "question": "Omni Retail reports Total Debt of $33.15B and Shareholders Equity of $11.80B. Calculate the Debt-to-Equity ratio.",
+        "expected_rounded_2dp": 2.81,
+        "llm_raw_tool_call": "{\"expression\": \"debt / equity\", \"variables\": {\"debt\": 33.15, \"equity\": 11.80}}",
+        "parsed_tool_call": {
+          "expression": "debt / equity",
+          "variables": {
+            "debt": 33.15,
+            "equity": 11.8
+          }
+        },
+        "ast_executed_value": 2.81,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.3208
+      },
+      {
+        "id": 6,
+        "company": "CyberCorp",
+        "ratio_name": "Net Margin",
+        "question": "CyberCorp generated $8.45B in Net Income on $45.20B in Revenue. Calculate the Net Margin ratio.",
+        "expected_rounded_2dp": 0.19,
+        "llm_raw_tool_call": "{\"expression\": \"net_income / revenue\", \"variables\": {\"net_income\": 8.45, \"revenue\": 45.20}}",
+        "parsed_tool_call": {
+          "expression": "net_income / revenue",
+          "variables": {
+            "net_income": 8.45,
+            "revenue": 45.2
+          }
+        },
+        "ast_executed_value": 0.19,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.3213
+      },
+      {
+        "id": 7,
+        "company": "BioPharma Labs",
+        "ratio_name": "Net Margin",
+        "question": "BioPharma Labs posted Net Income of $3.12B and Total Revenue of $19.80B. Calculate the Net Margin ratio.",
+        "expected_rounded_2dp": 0.16,
+        "llm_raw_tool_call": "{\"expression\": \"net_income / revenue\", \"variables\": {\"net_income\": 3.12, \"revenue\": 19.80}}",
+        "parsed_tool_call": {
+          "expression": "net_income / revenue",
+          "variables": {
+            "net_income": 3.12,
+            "revenue": 19.8
+          }
+        },
+        "ast_executed_value": 0.16,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.406
+      },
+      {
+        "id": 8,
+        "company": "Starlight Media",
+        "ratio_name": "Net Margin",
+        "question": "Starlight Media reports $1.25B Net Income on $14.60B Revenue. Calculate the Net Margin ratio.",
+        "expected_rounded_2dp": 0.09,
+        "llm_raw_tool_call": "{\"expression\": \"net_income / revenue\", \"variables\": {\"net_income\": 1.25, \"revenue\": 14.60}}",
+        "parsed_tool_call": {
+          "expression": "net_income / revenue",
+          "variables": {
+            "net_income": 1.25,
+            "revenue": 14.6
+          }
+        },
+        "ast_executed_value": 0.09,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.2622
+      },
+      {
+        "id": 9,
+        "company": "Quantum Dynamics",
+        "ratio_name": "Net Margin",
+        "question": "Quantum Dynamics generated Net Income of $12.80B on $52.40B Total Revenue. Calculate the Net Margin ratio.",
+        "expected_rounded_2dp": 0.24,
+        "llm_raw_tool_call": "{\"expression\": \"net_income / total_revenue\", \"variables\": {\"net_income\": 12.80, \"total_revenue\": 52.40}}",
+        "parsed_tool_call": {
+          "expression": "net_income / total_revenue",
+          "variables": {
+            "net_income": 12.8,
+            "total_revenue": 52.4
+          }
+        },
+        "ast_executed_value": 0.24,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.4418
+      },
+      {
+        "id": 10,
+        "company": "Horizon Logistics",
+        "ratio_name": "Net Margin",
+        "question": "Horizon Logistics reports $0.88B in Net Income from $22.10B in Revenue. Calculate the Net Margin ratio.",
+        "expected_rounded_2dp": 0.04,
+        "llm_raw_tool_call": "{\"expression\": \"net_income / revenue\", \"variables\": {\"net_income\": 0.88, \"revenue\": 22.10}}",
+        "parsed_tool_call": {
+          "expression": "net_income / revenue",
+          "variables": {
+            "net_income": 0.88,
+            "revenue": 22.1
+          }
+        },
+        "ast_executed_value": 0.04,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.9126
+      },
+      {
+        "id": 11,
+        "company": "AeroTech",
+        "ratio_name": "ROIC",
+        "question": "AeroTech reports Operating Income of $7.35B and Shareholders Equity of $24.50B. Calculate ROIC.",
+        "expected_rounded_2dp": 0.3,
+        "llm_raw_tool_call": "{\"expression\": \"operating income / shareholders equity\", \"variables\": {\"operating income\": 7.35, \"shareholders equity\": 24.50}}",
+        "parsed_tool_call": {
+          "expression": "operating income / shareholders equity",
+          "variables": {
+            "operating income": 7.35,
+            "shareholders equity": 24.5
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.6722
+      },
+      {
+        "id": 12,
+        "company": "Solaris Clean",
+        "ratio_name": "ROIC",
+        "question": "Solaris Clean posted Operating Income of $2.10B against Equity of $15.00B. Calculate ROIC.",
+        "expected_rounded_2dp": 0.14,
+        "llm_raw_tool_call": "{\"expression\": \"operating income / equity\", \"variables\": {\"operating income\": 2.10, \"equity\": 15.00}}",
+        "parsed_tool_call": {
+          "expression": "operating income / equity",
+          "variables": {
+            "operating income": 2.1,
+            "equity": 15.0
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.451
+      },
+      {
+        "id": 13,
+        "company": "Matrix Financial",
+        "ratio_name": "ROIC",
+        "question": "Matrix Financial shows Operating Income of $11.40B and Equity of $38.00B. Calculate ROIC.",
+        "expected_rounded_2dp": 0.3,
+        "llm_raw_tool_call": "{\"expression\": \"operating income / equity\", \"variables\": {\"operating income\": 11.40, \"equity\": 38.00}}",
+        "parsed_tool_call": {
+          "expression": "operating income / equity",
+          "variables": {
+            "operating income": 11.4,
+            "equity": 38.0
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.6597
+      },
+      {
+        "id": 14,
+        "company": "Delta Industrial",
+        "ratio_name": "ROIC",
+        "question": "Delta Industrial reports Operating Income of $4.62B with Equity of $21.00B. Calculate ROIC.",
+        "expected_rounded_2dp": 0.22,
+        "llm_raw_tool_call": "{\"expression\": \"operating income / equity\", \"variables\": {\"operating income\": 4620, \"equity\": 2100}}",
+        "parsed_tool_call": {
+          "expression": "operating income / equity",
+          "variables": {
+            "operating income": 4620,
+            "equity": 2100
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.785
+      },
+      {
+        "id": 15,
+        "company": "Beacon Wireless",
+        "ratio_name": "Interest Coverage",
+        "question": "Beacon Wireless has EBIT of $16.50B and Interest Expense of $2.75B. Calculate the Interest Coverage ratio.",
+        "expected_rounded_2dp": 6.0,
+        "llm_raw_tool_call": "{\"expression\": \"EBIT / Interest Expense\", \"variables\": {\"EBIT\": 16.50, \"Interest Expense\": 2.75}}",
+        "parsed_tool_call": {
+          "expression": "EBIT / Interest Expense",
+          "variables": {
+            "EBIT": 16.5,
+            "Interest Expense": 2.75
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.6278
+      },
+      {
+        "id": 16,
+        "company": "Summit Materials",
+        "ratio_name": "Interest Coverage",
+        "question": "Summit Materials reports EBIT of $5.40B and Interest Expense of $1.80B. Calculate the Interest Coverage ratio.",
+        "expected_rounded_2dp": 3.0,
+        "llm_raw_tool_call": "{\"expression\": \"EBIT / Interest Expense\", \"variables\": {\"EBIT\": 5.40, \"Interest Expense\": 1.80}}",
+        "parsed_tool_call": {
+          "expression": "EBIT / Interest Expense",
+          "variables": {
+            "EBIT": 5.4,
+            "Interest Expense": 1.8
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.4258
+      },
+      {
+        "id": 17,
+        "company": "Echo Automotive",
+        "ratio_name": "Interest Coverage",
+        "question": "Echo Automotive has EBIT of $9.20B and Interest Expense of $3.40B. Calculate the Interest Coverage ratio.",
+        "expected_rounded_2dp": 2.71,
+        "llm_raw_tool_call": "{\"expression\": \"EBIT / Interest Expense\", \"variables\": {\"EBIT\": 9.20, \"Interest Expense\": 3.40}}",
+        "parsed_tool_call": {
+          "expression": "EBIT / Interest Expense",
+          "variables": {
+            "EBIT": 9.2,
+            "Interest Expense": 3.4
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.2608
+      },
+      {
+        "id": 18,
+        "company": "Pinnacle Food",
+        "ratio_name": "Interest Coverage",
+        "question": "Pinnacle Food generated EBIT of $3.85B with Interest Expense of $0.70B. Calculate the Interest Coverage ratio.",
+        "expected_rounded_2dp": 5.5,
+        "llm_raw_tool_call": "{\"expression\": \"EBIT / Interest Expense\", \"variables\": {\"EBIT\": 3.85, \"Interest Expense\": 0.70}}",
+        "parsed_tool_call": {
+          "expression": "EBIT / Interest Expense",
+          "variables": {
+            "EBIT": 3.85,
+            "Interest Expense": 0.7
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.344
+      },
+      {
+        "id": 19,
+        "company": "Nova Pharma",
+        "ratio_name": "Current Ratio",
+        "question": "Nova Pharma reports Current Assets of $18.90B and Current Liabilities of $9.45B. Calculate the Current Ratio.",
+        "expected_rounded_2dp": 2.0,
+        "llm_raw_tool_call": "{\"expression\": \"assets / liabilities\", \"variables\": {\"assets\": 188000000, \"liabilities\": 94400000}}",
+        "parsed_tool_call": {
+          "expression": "assets / liabilities",
+          "variables": {
+            "assets": 188000000,
+            "liabilities": 94400000
+          }
+        },
+        "ast_executed_value": 1.99,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.01,
+        "latency_s": 1.846
+      },
+      {
+        "id": 20,
+        "company": "Frontier Software",
+        "ratio_name": "Current Ratio",
+        "question": "Frontier Software has Current Assets of $24.60B and Current Liabilities of $8.20B. Calculate the Current Ratio.",
+        "expected_rounded_2dp": 3.0,
+        "llm_raw_tool_call": "{\"expression\": \"assets / liabilities\", \"variables\": {\"assets\": 246000000, \"liabilities\": 81200000}}",
+        "parsed_tool_call": {
+          "expression": "assets / liabilities",
+          "variables": {
+            "assets": 246000000,
+            "liabilities": 81200000
+          }
+        },
+        "ast_executed_value": 3.03,
+        "tool_error": null,
+        "is_correct": false,
+        "abs_error": 0.03,
+        "latency_s": 1.5154
+      },
+      {
+        "id": 21,
+        "company": "Sierra Mining",
+        "ratio_name": "Current Ratio",
+        "question": "Sierra Mining shows Current Assets of $12.30B and Current Liabilities of $15.00B. Calculate the Current Ratio.",
+        "expected_rounded_2dp": 0.82,
+        "llm_raw_tool_call": "{\"expression\": \"assets / liabilities\", \"variables\": {\"assets\": 12.30, \"liabilities\": 15.00}}",
+        "parsed_tool_call": {
+          "expression": "assets / liabilities",
+          "variables": {
+            "assets": 12.3,
+            "liabilities": 15.0
+          }
+        },
+        "ast_executed_value": 0.82,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.4571
+      },
+      {
+        "id": 22,
+        "company": "Crestview Living",
+        "ratio_name": "Current Ratio",
+        "question": "Crestview Living reports Current Assets of $7.80B and Current Liabilities of $5.20B. Calculate the Current Ratio.",
+        "expected_rounded_2dp": 1.5,
+        "llm_raw_tool_call": "{\"expression\": \"assets / liabilities\", \"variables\": {\"assets\": 7.80, \"liabilities\": 5.20}}",
+        "parsed_tool_call": {
+          "expression": "assets / liabilities",
+          "variables": {
+            "assets": 7.8,
+            "liabilities": 5.2
+          }
+        },
+        "ast_executed_value": 1.5,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.2301
+      },
+      {
+        "id": 23,
+        "company": "Vortex Consumer",
+        "ratio_name": "Quick Ratio",
+        "question": "Vortex Consumer reports Current Assets of $22.50B, Inventory of $7.50B, and Current Liabilities of $12.00B. Calculate the Quick Ratio ((current_assets - inventory) / current_liabilities).",
+        "expected_rounded_2dp": 1.25,
+        "llm_raw_tool_call": "{\"expression\": \"current_assets - inventory / current_liabilities\", \"variables\": {\"current_assets\": 22.50, \"inventory\": 7.50, \"current_liabilities\": 12.00}}",
+        "parsed_tool_call": {
+          "expression": "current_assets - inventory / current_liabilities",
+          "variables": {
+            "current_assets": 22.5,
+            "inventory": 7.5,
+            "current_liabilities": 12.0
+          }
+        },
+        "ast_executed_value": 21.88,
+        "tool_error": null,
+        "is_correct": false,
+        "abs_error": 20.63,
+        "latency_s": 1.8443
+      },
+      {
+        "id": 24,
+        "company": "Pacific Hardware",
+        "ratio_name": "Quick Ratio",
+        "question": "Pacific Hardware has Current Assets of $15.60B, Inventory of $6.20B, and Current Liabilities of $8.00B. Calculate the Quick Ratio ((current_assets - inventory) / current_liabilities).",
+        "expected_rounded_2dp": 1.17,
+        "llm_raw_tool_call": "{\"expression\": \"Assets - Inventory / Current Liabilities\", \"variables\": {\"Assets\": \"15.60\", \"Inventory\": \"6.20\", \"Current Liabilities\": \"8.00\"}}",
+        "parsed_tool_call": {
+          "expression": "Assets - Inventory / Current Liabilities",
+          "variables": {
+            "Assets": "15.60",
+            "Inventory": "6.20",
+            "Current Liabilities": "8.00"
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.6426
+      },
+      {
+        "id": 25,
+        "company": "Atlas Heavy",
+        "ratio_name": "Quick Ratio",
+        "question": "Atlas Heavy reports Current Assets of $34.00B, Inventory of $14.50B, and Current Liabilities of $18.00B. Calculate the Quick Ratio ((current_assets - inventory) / current_liabilities).",
+        "expected_rounded_2dp": 1.08,
+        "llm_raw_tool_call": "{\"expression\": \"assets - inventory / liabilities\", \"variables\": {\"assets\": \"34.00\", \"inventory\": \"14.50\", \"liabilities\": \"18.00\"}}",
+        "parsed_tool_call": {
+          "expression": "assets - inventory / liabilities",
+          "variables": {
+            "assets": "34.00",
+            "inventory": "14.50",
+            "liabilities": "18.00"
+          }
+        },
+        "ast_executed_value": 33.19,
+        "tool_error": null,
+        "is_correct": false,
+        "abs_error": 32.11,
+        "latency_s": 1.8474
+      },
+      {
+        "id": 26,
+        "company": "Keystone Real Estate",
+        "ratio_name": "Debt-to-Assets",
+        "question": "Keystone Real Estate reports Total Debt of $64.20B and Total Assets of $98.50B. Calculate the Debt-to-Assets ratio.",
+        "expected_rounded_2dp": 0.65,
+        "llm_raw_tool_call": "{\"expression\": \"debt / assets\", \"variables\": {\"debt\": 64.20, \"assets\": 98.50}}",
+        "parsed_tool_call": {
+          "expression": "debt / assets",
+          "variables": {
+            "debt": 64.2,
+            "assets": 98.5
+          }
+        },
+        "ast_executed_value": 0.65,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.5946
+      },
+      {
+        "id": 27,
+        "company": "Silverline Transport",
+        "ratio_name": "Debt-to-Assets",
+        "question": "Silverline Transport has Total Debt of $18.75B and Total Assets of $45.00B. Calculate the Debt-to-Assets ratio.",
+        "expected_rounded_2dp": 0.42,
+        "llm_raw_tool_call": "{\"expression\": \"debt / assets\", \"variables\": {\"debt\": 18.75, \"assets\": 45.00}}",
+        "parsed_tool_call": {
+          "expression": "debt / assets",
+          "variables": {
+            "debt": 18.75,
+            "assets": 45.0
+          }
+        },
+        "ast_executed_value": 0.42,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.5844
+      },
+      {
+        "id": 28,
+        "company": "Orion Biotech",
+        "ratio_name": "Debt-to-Assets",
+        "question": "Orion Biotech has Total Debt of $5.40B and Total Assets of $27.00B. Calculate the Debt-to-Assets ratio.",
+        "expected_rounded_2dp": 0.2,
+        "llm_raw_tool_call": "{\"expression\": \"debt / assets\", \"variables\": {\"debt\": 5.40, \"assets\": 27.00}}",
+        "parsed_tool_call": {
+          "expression": "debt / assets",
+          "variables": {
+            "debt": 5.4,
+            "assets": 27.0
+          }
+        },
+        "ast_executed_value": 0.2,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.9347
+      },
+      {
+        "id": 29,
+        "company": "Prism Capital",
+        "ratio_name": "Equity Multiplier",
+        "question": "Prism Capital reports Total Assets of $112.00B and Shareholders Equity of $32.00B. Calculate the Equity Multiplier (total_assets / equity).",
+        "expected_rounded_2dp": 3.5,
+        "llm_raw_tool_call": "{\"expression\": \"total_assets / equity\", \"variables\": {\"total_assets\": 112.00, \"equity\": 32.00}}",
+        "parsed_tool_call": {
+          "expression": "total_assets / equity",
+          "variables": {
+            "total_assets": 112.0,
+            "equity": 32.0
+          }
+        },
+        "ast_executed_value": 3.5,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.7061
+      },
+      {
+        "id": 30,
+        "company": "Zenith Banking",
+        "ratio_name": "Equity Multiplier",
+        "question": "Zenith Banking reports Total Assets of $245.50B and Shareholders Equity of $49.10B. Calculate the Equity Multiplier (total_assets / equity).",
+        "expected_rounded_2dp": 5.0,
+        "llm_raw_tool_call": "{\"expression\": \"245.50 / 49.10\", \"variables\": {\"total_assets\": \"245.50\", \"equity\": \"49.10\"}}",
+        "parsed_tool_call": {
+          "expression": "245.50 / 49.10",
+          "variables": {
+            "total_assets": "245.50",
+            "equity": "49.10"
+          }
+        },
+        "ast_executed_value": 5.0,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.9892
+      },
+      {
+        "id": 31,
+        "company": "Cobalt Cloud",
+        "ratio_name": "Operating Margin",
+        "question": "Cobalt Cloud earned Operating Income of $9.60B on Revenue of $32.00B. Calculate Operating Margin.",
+        "expected_rounded_2dp": 0.3,
+        "llm_raw_tool_call": "{\"expression\": \"operating income / revenue\", \"variables\": {\"operating income\": 9.60, \"revenue\": 32.00}}",
+        "parsed_tool_call": {
+          "expression": "operating income / revenue",
+          "variables": {
+            "operating income": 9.6,
+            "revenue": 32.0
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.3053
+      },
+      {
+        "id": 32,
+        "company": "Radiant Energy",
+        "ratio_name": "Operating Margin",
+        "question": "Radiant Energy reports Operating Income of $4.80B on Revenue of $24.00B. Calculate Operating Margin.",
+        "expected_rounded_2dp": 0.2,
+        "llm_raw_tool_call": "{\"expression\": \"operating income / revenue\", \"variables\": {\"operating income\": 4.80, \"revenue\": 24.00}}",
+        "parsed_tool_call": {
+          "expression": "operating income / revenue",
+          "variables": {
+            "operating income": 4.8,
+            "revenue": 24.0
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 1.3983
+      },
+      {
+        "id": 33,
+        "company": "Global Payments",
+        "ratio_name": "Return on Assets",
+        "question": "Global Payments earned Net Income of $4.20B on Total Assets of $42.00B. Calculate Return on Assets (ROA).",
+        "expected_rounded_2dp": 0.1,
+        "llm_raw_tool_call": "{\"expression\": \"Global Payments Net Income / Total Assets\", \"variables\": {\"net_income\": 4.20, \"total_assets\": 42.00}}",
+        "parsed_tool_call": {
+          "expression": "Global Payments Net Income / Total Assets",
+          "variables": {
+            "net_income": 4.2,
+            "total_assets": 42.0
+          }
+        },
+        "ast_executed_value": null,
+        "tool_error": "ast_exec_error: invalid syntax (<unknown>, line 1)",
+        "is_correct": false,
+        "abs_error": null,
+        "latency_s": 2.2879
+      },
+      {
+        "id": 34,
+        "company": "Meridian Health",
+        "ratio_name": "Return on Assets",
+        "question": "Meridian Health posted Net Income of $2.85B on Total Assets of $38.00B. Calculate Return on Assets (ROA).",
+        "expected_rounded_2dp": 0.07,
+        "llm_raw_tool_call": "{\"expression\": \"net_income / total_assets\", \"variables\": {\"net_income\": 2.85, \"total_assets\": 38.00}}",
+        "parsed_tool_call": {
+          "expression": "net_income / total_assets",
+          "variables": {
+            "net_income": 2.85,
+            "total_assets": 38.0
+          }
+        },
+        "ast_executed_value": 0.07,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 2.5757
+      },
+      {
+        "id": 35,
+        "company": "Astra Robotics",
+        "ratio_name": "Return on Assets",
+        "question": "Astra Robotics reports Net Income of $7.50B on Total Assets of $50.00B. Calculate Return on Assets (ROA).",
+        "expected_rounded_2dp": 0.15,
+        "llm_raw_tool_call": "{\"expression\": \"net_income / total_assets\", \"variables\": {\"net_income\": 7.50, \"total_assets\": 50.00}}",
+        "parsed_tool_call": {
+          "expression": "net_income / total_assets",
+          "variables": {
+            "net_income": 7.5,
+            "total_assets": 50.0
+          }
+        },
+        "ast_executed_value": 0.15,
+        "tool_error": null,
+        "is_correct": true,
+        "abs_error": 0.0,
+        "latency_s": 1.8034
       }
     ],
     "llm_only": [
@@ -377,11 +1095,11 @@
         "ratio_name": "Debt-to-Equity",
         "formula": "debt / equity",
         "expected_rounded_2dp": 1.55,
-        "llm_raw_output": "-1.29",
-        "llm_parsed_value": -1.29,
+        "llm_raw_output": "$48.72B \u00f7 $31.45B = 1.53",
+        "llm_parsed_value": 48.72,
         "is_correct": false,
-        "abs_error": 2.84,
-        "latency_s": 0.4017
+        "abs_error": 47.17,
+        "latency_s": 0.7682
       },
       {
         "id": 2,
@@ -389,11 +1107,11 @@
         "ratio_name": "Debt-to-Equity",
         "formula": "debt / equity",
         "expected_rounded_2dp": 0.5,
-        "llm_raw_output": "1.83",
-        "llm_parsed_value": 1.83,
+        "llm_raw_output": "$14.20B \u00f7 $28.50B = 0.5000",
+        "llm_parsed_value": 14.2,
         "is_correct": false,
-        "abs_error": 1.33,
-        "latency_s": 0.2153
+        "abs_error": 13.7,
+        "latency_s": 0.8899
       },
       {
         "id": 3,
@@ -401,11 +1119,11 @@
         "ratio_name": "Debt-to-Equity",
         "formula": "debt / equity",
         "expected_rounded_2dp": 2.03,
-        "llm_raw_output": "0.80",
-        "llm_parsed_value": 0.8,
+        "llm_raw_output": "$85.60B / $42.10B = 2.00",
+        "llm_parsed_value": 85.6,
         "is_correct": false,
-        "abs_error": 1.23,
-        "latency_s": 0.1887
+        "abs_error": 83.57,
+        "latency_s": 0.8108
       },
       {
         "id": 4,
@@ -413,11 +1131,11 @@
         "ratio_name": "Debt-to-Equity",
         "formula": "debt / equity",
         "expected_rounded_2dp": 0.37,
-        "llm_raw_output": "1.35",
-        "llm_parsed_value": 1.35,
+        "llm_raw_output": "1.83",
+        "llm_parsed_value": 1.83,
         "is_correct": false,
-        "abs_error": 0.98,
-        "latency_s": 0.1774
+        "abs_error": 1.46,
+        "latency_s": 0.2931
       },
       {
         "id": 5,
@@ -425,11 +1143,11 @@
         "ratio_name": "Debt-to-Equity",
         "formula": "debt / equity",
         "expected_rounded_2dp": 2.81,
-        "llm_raw_output": "3.00",
-        "llm_parsed_value": 3.0,
+        "llm_raw_output": "$33.15B \u00f7 $11.80B = 2.84",
+        "llm_parsed_value": 33.15,
         "is_correct": false,
-        "abs_error": 0.19,
-        "latency_s": 0.2323
+        "abs_error": 30.34,
+        "latency_s": 0.6969
       },
       {
         "id": 6,
@@ -437,11 +1155,11 @@
         "ratio_name": "Net Margin",
         "formula": "net_income / revenue",
         "expected_rounded_2dp": 0.19,
-        "llm_raw_output": "0.19",
-        "llm_parsed_value": 0.19,
-        "is_correct": true,
-        "abs_error": 0.0,
-        "latency_s": 0.2174
+        "llm_raw_output": "1.45",
+        "llm_parsed_value": 1.45,
+        "is_correct": false,
+        "abs_error": 1.26,
+        "latency_s": 0.2704
       },
       {
         "id": 7,
@@ -449,11 +1167,11 @@
         "ratio_name": "Net Margin",
         "formula": "net_income / revenue",
         "expected_rounded_2dp": 0.16,
-        "llm_raw_output": "0.16",
-        "llm_parsed_value": 0.16,
-        "is_correct": true,
-        "abs_error": 0.0,
-        "latency_s": 0.2157
+        "llm_raw_output": "1.55",
+        "llm_parsed_value": 1.55,
+        "is_correct": false,
+        "abs_error": 1.39,
+        "latency_s": 0.2571
       },
       {
         "id": 8,
@@ -461,11 +1179,11 @@
         "ratio_name": "Net Margin",
         "formula": "net_income / revenue",
         "expected_rounded_2dp": 0.09,
-        "llm_raw_output": "9.19",
-        "llm_parsed_value": 9.19,
+        "llm_raw_output": "1.25",
+        "llm_parsed_value": 1.25,
         "is_correct": false,
-        "abs_error": 9.1,
-        "latency_s": 0.204
+        "abs_error": 1.16,
+        "latency_s": 0.2809
       },
       {
         "id": 9,
@@ -473,11 +1191,11 @@
         "ratio_name": "Net Margin",
         "formula": "net_income / revenue",
         "expected_rounded_2dp": 0.24,
-        "llm_raw_output": "0.25",
-        "llm_parsed_value": 0.25,
-        "is_correct": true,
-        "abs_error": 0.01,
-        "latency_s": 0.2122
+        "llm_raw_output": "1.25",
+        "llm_parsed_value": 1.25,
+        "is_correct": false,
+        "abs_error": 1.01,
+        "latency_s": 0.2929
       },
       {
         "id": 10,
@@ -489,7 +1207,7 @@
         "llm_parsed_value": 0.4,
         "is_correct": false,
         "abs_error": 0.36,
-        "latency_s": 0.1982
+        "latency_s": 0.2904
       },
       {
         "id": 11,
@@ -497,11 +1215,11 @@
         "ratio_name": "ROIC",
         "formula": "operating_income / equity",
         "expected_rounded_2dp": 0.3,
-        "llm_raw_output": "1.37",
-        "llm_parsed_value": 1.37,
+        "llm_raw_output": "9.23",
+        "llm_parsed_value": 9.23,
         "is_correct": false,
-        "abs_error": 1.07,
-        "latency_s": 0.1903
+        "abs_error": 8.93,
+        "latency_s": 0.3059
       },
       {
         "id": 12,
@@ -509,11 +1227,11 @@
         "ratio_name": "ROIC",
         "formula": "operating_income / equity",
         "expected_rounded_2dp": 0.14,
-        "llm_raw_output": "1.57",
-        "llm_parsed_value": 1.57,
+        "llm_raw_output": "-1.69",
+        "llm_parsed_value": -1.69,
         "is_correct": false,
-        "abs_error": 1.43,
-        "latency_s": 0.2064
+        "abs_error": 1.83,
+        "latency_s": 0.3085
       },
       {
         "id": 13,
@@ -521,11 +1239,11 @@
         "ratio_name": "ROIC",
         "formula": "operating_income / equity",
         "expected_rounded_2dp": 0.3,
-        "llm_raw_output": "1.83",
-        "llm_parsed_value": 1.83,
+        "llm_raw_output": "8.00B",
+        "llm_parsed_value": 8.0,
         "is_correct": false,
-        "abs_error": 1.53,
-        "latency_s": 0.2209
+        "abs_error": 7.7,
+        "latency_s": 0.2855
       },
       {
         "id": 14,
@@ -533,11 +1251,11 @@
         "ratio_name": "ROIC",
         "formula": "operating_income / equity",
         "expected_rounded_2dp": 0.22,
-        "llm_raw_output": "1.29",
-        "llm_parsed_value": 1.29,
+        "llm_raw_output": "1.  4,620,000,000 / 21,000,000,000",
+        "llm_parsed_value": 1.0,
         "is_correct": false,
-        "abs_error": 1.07,
-        "latency_s": 0.2047
+        "abs_error": 0.78,
+        "latency_s": 0.6888
       },
       {
         "id": 15,
@@ -545,11 +1263,11 @@
         "ratio_name": "Interest Coverage",
         "formula": "ebit / interest_expense",
         "expected_rounded_2dp": 6.0,
-        "llm_raw_output": "1.83",
-        "llm_parsed_value": 1.83,
+        "llm_raw_output": "-0.75",
+        "llm_parsed_value": -0.75,
         "is_correct": false,
-        "abs_error": 4.17,
-        "latency_s": 0.2039
+        "abs_error": 6.75,
+        "latency_s": 0.303
       },
       {
         "id": 16,
@@ -557,11 +1275,11 @@
         "ratio_name": "Interest Coverage",
         "formula": "ebit / interest_expense",
         "expected_rounded_2dp": 3.0,
-        "llm_raw_output": "3.19",
-        "llm_parsed_value": 3.19,
+        "llm_raw_output": "8.41",
+        "llm_parsed_value": 8.41,
         "is_correct": false,
-        "abs_error": 0.19,
-        "latency_s": 0.2122
+        "abs_error": 5.41,
+        "latency_s": 0.2963
       },
       {
         "id": 17,
@@ -569,11 +1287,11 @@
         "ratio_name": "Interest Coverage",
         "formula": "ebit / interest_expense",
         "expected_rounded_2dp": 2.71,
-        "llm_raw_output": "-2.47",
-        "llm_parsed_value": -2.47,
+        "llm_raw_output": "1.40",
+        "llm_parsed_value": 1.4,
         "is_correct": false,
-        "abs_error": 5.18,
-        "latency_s": 0.2513
+        "abs_error": 1.31,
+        "latency_s": 0.2955
       },
       {
         "id": 18,
@@ -581,11 +1299,11 @@
         "ratio_name": "Interest Coverage",
         "formula": "ebit / interest_expense",
         "expected_rounded_2dp": 5.5,
-        "llm_raw_output": "2.19",
-        "llm_parsed_value": 2.19,
+        "llm_raw_output": "2.45",
+        "llm_parsed_value": 2.45,
         "is_correct": false,
-        "abs_error": 3.31,
-        "latency_s": 0.2107
+        "abs_error": 3.05,
+        "latency_s": 0.3129
       },
       {
         "id": 19,
@@ -593,11 +1311,11 @@
         "ratio_name": "Current Ratio",
         "formula": "current_assets / current_liabilities",
         "expected_rounded_2dp": 2.0,
-        "llm_raw_output": "2.19",
-        "llm_parsed_value": 2.19,
+        "llm_raw_output": "1.55",
+        "llm_parsed_value": 1.55,
         "is_correct": false,
-        "abs_error": 0.19,
-        "latency_s": 0.2187
+        "abs_error": 0.45,
+        "latency_s": 0.4451
       },
       {
         "id": 20,
@@ -605,11 +1323,11 @@
         "ratio_name": "Current Ratio",
         "formula": "current_assets / current_liabilities",
         "expected_rounded_2dp": 3.0,
-        "llm_raw_output": "2.44",
-        "llm_parsed_value": 2.44,
+        "llm_raw_output": "17.19",
+        "llm_parsed_value": 17.19,
         "is_correct": false,
-        "abs_error": 0.56,
-        "latency_s": 0.399
+        "abs_error": 14.19,
+        "latency_s": 0.2644
       },
       {
         "id": 21,
@@ -617,11 +1335,11 @@
         "ratio_name": "Current Ratio",
         "formula": "current_assets / current_liabilities",
         "expected_rounded_2dp": 0.82,
-        "llm_raw_output": "1.15",
-        "llm_parsed_value": 1.15,
+        "llm_raw_output": "$12.30B \u00f7 $15.00B = 0.8300",
+        "llm_parsed_value": 12.3,
         "is_correct": false,
-        "abs_error": 0.33,
-        "latency_s": 0.1933
+        "abs_error": 11.48,
+        "latency_s": 0.7015
       },
       {
         "id": 22,
@@ -629,11 +1347,11 @@
         "ratio_name": "Current Ratio",
         "formula": "current_assets / current_liabilities",
         "expected_rounded_2dp": 1.5,
-        "llm_raw_output": "1.46",
-        "llm_parsed_value": 1.46,
+        "llm_raw_output": "$7.80B / $5.20B = 1.53",
+        "llm_parsed_value": 7.8,
         "is_correct": false,
-        "abs_error": 0.04,
-        "latency_s": 0.2102
+        "abs_error": 6.3,
+        "latency_s": 0.6868
       },
       {
         "id": 23,
@@ -641,11 +1359,11 @@
         "ratio_name": "Quick Ratio",
         "formula": "(current_assets - inventory) / current_liabilities",
         "expected_rounded_2dp": 1.25,
-        "llm_raw_output": "-2.19",
-        "llm_parsed_value": -2.19,
+        "llm_raw_output": "$0.38",
+        "llm_parsed_value": 0.38,
         "is_correct": false,
-        "abs_error": 3.44,
-        "latency_s": 0.4812
+        "abs_error": 0.87,
+        "latency_s": 0.4229
       },
       {
         "id": 24,
@@ -653,11 +1371,11 @@
         "ratio_name": "Quick Ratio",
         "formula": "(current_assets - inventory) / current_liabilities",
         "expected_rounded_2dp": 1.17,
-        "llm_raw_output": "1.15",
-        "llm_parsed_value": 1.15,
+        "llm_raw_output": "$-0.40B",
+        "llm_parsed_value": -0.4,
         "is_correct": false,
-        "abs_error": 0.02,
-        "latency_s": 0.3886
+        "abs_error": 1.57,
+        "latency_s": 0.4943
       },
       {
         "id": 25,
@@ -665,11 +1383,11 @@
         "ratio_name": "Quick Ratio",
         "formula": "(current_assets - inventory) / current_liabilities",
         "expected_rounded_2dp": 1.08,
-        "llm_raw_output": "-4.47",
-        "llm_parsed_value": -4.47,
+        "llm_raw_output": "$16.50B",
+        "llm_parsed_value": 16.5,
         "is_correct": false,
-        "abs_error": 5.55,
-        "latency_s": 0.37
+        "abs_error": 15.42,
+        "latency_s": 0.4384
       },
       {
         "id": 26,
@@ -677,11 +1395,11 @@
         "ratio_name": "Debt-to-Assets",
         "formula": "debt / total_assets",
         "expected_rounded_2dp": 0.65,
-        "llm_raw_output": "1.67",
-        "llm_parsed_value": 1.67,
+        "llm_raw_output": "1.83",
+        "llm_parsed_value": 1.83,
         "is_correct": false,
-        "abs_error": 1.02,
-        "latency_s": 0.3615
+        "abs_error": 1.18,
+        "latency_s": 0.2652
       },
       {
         "id": 27,
@@ -689,11 +1407,11 @@
         "ratio_name": "Debt-to-Assets",
         "formula": "debt / total_assets",
         "expected_rounded_2dp": 0.42,
-        "llm_raw_output": "1.45",
-        "llm_parsed_value": 1.45,
-        "is_correct": false,
-        "abs_error": 1.03,
-        "latency_s": 0.29
+        "llm_raw_output": "$0.41",
+        "llm_parsed_value": 0.41,
+        "is_correct": true,
+        "abs_error": 0.01,
+        "latency_s": 0.2847
       },
       {
         "id": 28,
@@ -701,11 +1419,11 @@
         "ratio_name": "Debt-to-Assets",
         "formula": "debt / total_assets",
         "expected_rounded_2dp": 0.2,
-        "llm_raw_output": "1.19",
-        "llm_parsed_value": 1.19,
+        "llm_raw_output": "$2.20",
+        "llm_parsed_value": 2.2,
         "is_correct": false,
-        "abs_error": 0.99,
-        "latency_s": 0.3573
+        "abs_error": 2.0,
+        "latency_s": 0.2902
       },
       {
         "id": 29,
@@ -713,11 +1431,11 @@
         "ratio_name": "Equity Multiplier",
         "formula": "total_assets / equity",
         "expected_rounded_2dp": 3.5,
-        "llm_raw_output": "1.05",
-        "llm_parsed_value": 1.05,
+        "llm_raw_output": "1.17",
+        "llm_parsed_value": 1.17,
         "is_correct": false,
-        "abs_error": 2.45,
-        "latency_s": 0.3024
+        "abs_error": 2.33,
+        "latency_s": 0.2597
       },
       {
         "id": 30,
@@ -725,11 +1443,11 @@
         "ratio_name": "Equity Multiplier",
         "formula": "total_assets / equity",
         "expected_rounded_2dp": 5.0,
-        "llm_raw_output": "1.57",
-        "llm_parsed_value": 1.57,
+        "llm_raw_output": "$1.24",
+        "llm_parsed_value": 1.24,
         "is_correct": false,
-        "abs_error": 3.43,
-        "latency_s": 0.2153
+        "abs_error": 3.76,
+        "latency_s": 0.292
       },
       {
         "id": 31,
@@ -741,7 +1459,7 @@
         "llm_parsed_value": 0.3,
         "is_correct": true,
         "abs_error": 0.0,
-        "latency_s": 0.6607
+        "latency_s": 0.2886
       },
       {
         "id": 32,
@@ -749,11 +1467,11 @@
         "ratio_name": "Operating Margin",
         "formula": "operating_income / revenue",
         "expected_rounded_2dp": 0.2,
-        "llm_raw_output": "0.20",
-        "llm_parsed_value": 0.2,
-        "is_correct": true,
-        "abs_error": 0.0,
-        "latency_s": 0.2566
+        "llm_raw_output": "1.25",
+        "llm_parsed_value": 1.25,
+        "is_correct": false,
+        "abs_error": 1.05,
+        "latency_s": 0.2864
       },
       {
         "id": 33,
@@ -761,11 +1479,11 @@
         "ratio_name": "Return on Assets",
         "formula": "net_income / total_assets",
         "expected_rounded_2dp": 0.1,
-        "llm_raw_output": "0.10",
-        "llm_parsed_value": 0.1,
-        "is_correct": true,
-        "abs_error": 0.0,
-        "latency_s": 0.1917
+        "llm_raw_output": "1.20",
+        "llm_parsed_value": 1.2,
+        "is_correct": false,
+        "abs_error": 1.1,
+        "latency_s": 0.2898
       },
       {
         "id": 34,
@@ -773,11 +1491,11 @@
         "ratio_name": "Return on Assets",
         "formula": "net_income / total_assets",
         "expected_rounded_2dp": 0.07,
-        "llm_raw_output": "0.00",
-        "llm_parsed_value": 0.0,
+        "llm_raw_output": "$2.85B \u00f7 $38.00B = 0.0743",
+        "llm_parsed_value": 2.85,
         "is_correct": false,
-        "abs_error": 0.07,
-        "latency_s": 0.3065
+        "abs_error": 2.78,
+        "latency_s": 0.7157
       },
       {
         "id": 35,
@@ -785,11 +1503,11 @@
         "ratio_name": "Return on Assets",
         "formula": "net_income / total_assets",
         "expected_rounded_2dp": 0.15,
-        "llm_raw_output": "0.15",
-        "llm_parsed_value": 0.15,
-        "is_correct": true,
-        "abs_error": 0.0,
-        "latency_s": 0.2173
+        "llm_raw_output": "$7.50B \u00f7 $50.00B = 0.15",
+        "llm_parsed_value": 7.5,
+        "is_correct": false,
+        "abs_error": 7.35,
+        "latency_s": 0.6858
       }
     ]
   }
