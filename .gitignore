@@ -3,6 +3,7 @@ venv
 venv/
 .venv/
 *.gguf
+*.safetensors
 __pycache__/
 .DS_Store
 wandb/

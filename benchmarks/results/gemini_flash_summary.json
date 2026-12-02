@@ -1,0 +1,74 @@
+{
+  "model_key": "gemini-3.5-flash-lite",
+  "mode": "zero_shot_free_tier",
+  "sample_count": 450,
+  "total_test_set": 970,
+  "status": "PARTIAL_500_RPD_QUOTA",
+  "note": "Evaluated 450/970 rows on Gemini API Free Tier before hitting the 500 requests/day quota limit. Remaining 520 rows pending daily quota reset (not extrapolated).",
+  "warmup_runs": 3,
+  "accuracy": 0.8267,
+  "macro_f1": 0.8353,
+  "weighted_f1": 0.8281,
+  "classification_report": {
+    "Bearish": {
+      "precision": 0.8169014084507042,
+      "recall": 0.9508196721311475,
+      "f1-score": 0.8787878787878788,
+      "support": 61.0
+    },
+    "Neutral": {
+      "precision": 0.8959276018099548,
+      "recall": 0.782608695652174,
+      "f1-score": 0.8354430379746836,
+      "support": 253.0
+    },
+    "Bullish": {
+      "precision": 0.7388535031847133,
+      "recall": 0.8529411764705882,
+      "f1-score": 0.7918088737201365,
+      "support": 136.0
+    },
+    "micro avg": {
+      "precision": 0.8285077951002228,
+      "recall": 0.8266666666666667,
+      "f1-score": 0.8275862068965517,
+      "support": 450.0
+    },
+    "macro avg": {
+      "precision": 0.8172275044817908,
+      "recall": 0.86212318141797,
+      "f1-score": 0.8353465968275664,
+      "support": 450.0
+    },
+    "weighted avg": {
+      "precision": 0.8377438791256279,
+      "recall": 0.8266666666666667,
+      "f1-score": 0.8281314578657647,
+      "support": 450.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      58,
+      3,
+      0
+    ],
+    [
+      13,
+      198,
+      41
+    ],
+    [
+      0,
+      20,
+      116
+    ]
+  ],
+  "mean_latency_s": 1.658,
+  "median_latency_s": 1.0755,
+  "p95_latency_s": 4.4866,
+  "tokens_per_sec": 5.02,
+  "cost_per_1k_queries": 0.0,
+  "cost_note": "$0.00 (Gemini API Free Tier, capped at 500 RPD)",
+  "predictions_file": "benchmarks/results/gemini_flash_predictions.jsonl"
+}

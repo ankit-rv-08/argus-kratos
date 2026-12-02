@@ -116,12 +116,12 @@ def call_gemini(
 
             if resp.status_code == 429:
                 body = resp.text
-                if "PerDay" in body or "RequestsPerDay" in body:
-                    raise RuntimeError(f"Daily quota exhausted: {body[:300]}")
-                delay = 6.0 * (attempt + 1)
+                if "PerDay" in body and "PerMinute" not in body:
+                    raise RuntimeError(f"Daily quota exhausted: {body[:500]}")
+                delay = 15.0 * (attempt + 1)
                 m = re.search(r"retry in (\d+(?:\.\d+)?)s", body, re.IGNORECASE)
                 if m:
-                    delay = max(float(m.group(1)) + 1.0, 2.0)
+                    delay = max(float(m.group(1)) + 2.0, 5.0)
                 CONSOLE.print(f"[yellow]429 rate limit, sleeping {delay:.1f}s (attempt {attempt + 1})...[/yellow]")
                 time.sleep(delay)
                 continue

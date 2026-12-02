@@ -12,7 +12,7 @@ Argus-Kratos is a hybrid, edge-accelerated financial intelligence platform. It p
 Financial analysis requires zero tolerance for mathematical hallucinations, while market sentiment extraction demands nuanced qualitative reasoning. Argus-Kratos resolves this duality by decoupling arithmetic into an isolated **AST (Abstract Syntax Tree)** execution sandbox while offloading risk vector classification to an on-device, 4-bit quantized edge SLM.
 
 > **Key Finding / Resume Highlight:**
-> Demonstrated that few-shot in-context learning (41% acc) outperforms QLoRA fine-tuning (29% acc) on out-of-domain financial text, while an end-to-end AST tool-calling pipeline achieves 54.3% accuracy (0.00 median absolute error) vs. 5.7% accuracy (2.00 median absolute error) for LLM-only math.
+> Demonstrated that 3-shot in-context learning (`60.72%` accuracy, `0.5775` Macro-F1) outperforms both zero-shot (`28.25%` acc, `0.1477` Macro-F1), PhraseBank QLoRA fine-tuning (`28.04%` acc, `0.1466` Macro-F1), and the naive majority baseline (`59.38%` acc, `0.2484` Macro-F1) on out-of-domain/formal financial text, while an end-to-end AST tool-calling pipeline achieves `54.3%` accuracy (`0.00` median absolute error) vs. `5.7%` accuracy (`2.00` median absolute error) for LLM-only math.
 
 ---
 
@@ -46,9 +46,9 @@ flowchart TD
 ## Key Engineering Highlights
 
 ### 1. On-Device Edge ML Inference (Kratos Engine)
-* **Domain Adaptation & Failure Analysis:** The QLoRA fine-tune suffered catastrophic forgetting. It not only defaulted to a 'Bullish' majority class (scoring 29.00%, worse than a naive 59.38% majority baseline), but it also failed at the risk-factor extraction task, merely copying 3-word snippets from the input text rather than generating synthesized risk factors. The few-shot base model (41% accuracy) outperformed both the fine-tune and the zero-shot base model. We recommend few-shot prompting over fine-tuning for small models on out-of-domain financial text.
-* **4-bit Quantization:** Merged adapters and quantized into a compact **Q4_K_M GGUF** binary (~800 MB footprint).
-* **Apple Silicon Metal Acceleration:** Executes locally via `llama-cpp-python` with Apple Metal Performance Shaders (`GGML_METAL=on`). Operates at **~24-45 tokens/sec** with zero external API calls, zero data egress, and zero cloud token overhead.
+* **Domain Adaptation & Class-Imbalance Findings:** Evaluated across the full 970-row held-out Financial PhraseBank test split (after 3 warmup passes), the 3-shot base model (`60.72%` accuracy, `0.5775` Macro-F1) outperformed both the PhraseBank QLoRA fine-tune (`28.04%` accuracy, `0.1466` Macro-F1) and the zero-shot base model (`28.25%` accuracy, `0.1477` Macro-F1), as well as the naive majority baseline (`59.38%` accuracy, `0.2484` Macro-F1). Both zero-shot models collapsed to predicting `"Bullish"` on nearly all inputs (`969/970` and `964/970`) due to class imbalance and subword tokenization bias in 1B JSON generation. We recommend few-shot prompting over fine-tuning for small models on out-of-domain financial text.
+* **4-bit Quantization:** Quantized `Llama-3.2-1B-Instruct` 4-bit weights (MLX 4-bit & `Q4_K_M` GGUF, ~713–800 MB footprint).
+* **Apple Silicon Metal Acceleration:** Executes locally on Apple Silicon unified memory via Metal Performance Shaders (`mlx-lm` / `llama-cpp-python`), operating completely offline with zero data egress and `$0.00` API cost.
 
 ### 2. Hallucination-Proof Financial Mathematics (Argus Core)
 * Language models routinely hallucinate arithmetic when parsing complex financial statements.
@@ -66,79 +66,88 @@ flowchart TD
 
 ## Empirical Model Evaluation & Benchmarks
 
-All models were evaluated on the **Financial PhraseBank** benchmark (stratified held-out test partition, zero training contamination) and the **Argus Capital-Structure Arithmetic Benchmark** directly on Apple Silicon unified memory using Metal Performance Shaders (`GGML_METAL=on`). Every metric is empirically measured and reproducible via `benchmarks/evaluate.py` and `benchmarks/evaluate_ast.py`.
+All local models were evaluated on the full **970-row held-out Financial PhraseBank test split** (`benchmarks/data/test.jsonl`, verified zero overlap with training data) and the **35-case Capital-Structure AST Benchmark** on Apple Silicon unified memory (`Apple A18 Pro`, Metal GPU). Every model was warmed up with **3 warmup inference passes** (discarded before timing). All raw outputs and metrics are saved in `benchmarks/results/`.
 
-### 1. Financial Sentiment Benchmark (Financial PhraseBank)
+### 1. Financial Sentiment Benchmark (Financial PhraseBank — 970 Test Rows)
 
-| Model / Configuration | Precision | Accuracy | Macro-F1 | F1 (Bearish) | F1 (Neutral) | F1 (Bullish) | p50 Latency (Metal MPS) | p95 Latency (Metal MPS) | Throughput | Cost / 1k Queries |
+| Model / Configuration | Scope | Accuracy | Macro-F1 | F1 (Bearish) | F1 (Neutral) | F1 (Bullish) | p50 Latency | p95 Latency | Throughput | Cost / 1k Queries |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Naive Majority Class Baseline** | — | 59.38% | 0.2483 | 0.0000 | 0.7451 | 0.0000 | — | — | — | $0.00 |
-| **Base Llama-3.2-1B** (Zero-Shot) | 4-bit `Q4_K_M` | 29.00% | 0.1499 | 0.0000 | 0.0000 | 0.4496 | 1.369 s | 2.535 s | 21.2 tok/s | **$0.00** |
-| **Base Llama-3.2-1B** (Few-Shot, 3 Exemplars) | 4-bit `Q4_K_M` | **41.00%** | **0.4598** | **0.8727** | 0.0000 | **0.5066** | **0.687 s** | **1.251 s** | 23.3 tok/s | **$0.00** |
-| **Kratos QLoRA Fine-Tune** (Zero-Shot) | 4-bit `Q4_K_M` | 29.00% | 0.1499 | 0.0000 | 0.0000 | 0.4496 | 0.953 s | 1.690 s | **24.0 tok/s** | **$0.00** |
-| **Hosted Cloud Model** (e.g. GPT-4o-mini / Gemini Flash) | Cloud API | *[TODO: Pending API Key]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO]* | *[TODO: Pending API Key]* |
+| **Naive Majority Class Baseline** (`Always Neutral`) | 970/970 | 59.38% | 0.2484 | 0.0000 | 0.7451 | 0.0000 | — | — | — | **$0.00** |
+| **Base Llama-3.2-1B** (Zero-Shot, 4-bit MLX) | 970/970 | 28.25% | 0.1477 | 0.0000 | 0.0035 | 0.4396 | **0.428 s** | **0.602 s** | **22.2 tok/s** | **$0.00** |
+| **Base Llama-3.2-1B** (Few-Shot, 3 Exemplars, 4-bit MLX) | 970/970 | **60.72%** | **0.5775** | **0.5222** | **0.6531** | **0.5572** | 0.807 s | 0.984 s | 11.4 tok/s | **$0.00** |
+| **Kratos PhraseBank QLoRA Fine-Tune** (Zero-Shot, 4-bit MLX) | 970/970 | 28.04% | 0.1466 | 0.0000 | 0.0000 | 0.4398 | 0.550 s | 0.832 s | 18.2 tok/s | **$0.00** |
+| **Hosted Cloud Model** — Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | 450/970* | **82.67%** | **0.8353** | **0.8788** | **0.8354** | **0.7918** | 1.076 s | 4.487 s | 5.0 tok/s | **$0.00** *(Free Tier)* |
+
+*\*Hosted Model Status: Gemini 3.5 Flash-Lite (450/970 rows evaluated; 82.67% Accuracy, 0.8353 Macro-F1. Evaluation halted due to free-tier 500 RPD quota limit.)*
+
+*Note: We did not mix providers. The hosted model was evaluated on 450 rows before the API quota was exhausted. The local models were evaluated on the full 970-row test set.*
 
 > **Evaluation Findings & Majority Baseline Analysis:**
-> * **The Fine-Tune Failure Story:** The QLoRA fine-tune suffered catastrophic forgetting. It not only defaulted to a 'Bullish' majority class (scoring 29.00%, worse than a naive 59.38% majority baseline), but it also failed at the risk-factor extraction task, merely copying 3-word snippets from the input text rather than generating synthesized risk factors.
-> * **Majority Baseline Comparison:** The held-out test split is 59.38% Neutral (576/970), 28.14% Bullish (273/970), and 12.47% Bearish (121/970). The base model zero-shot accuracy of 29.00% is 30.38 percentage points worse than the naive majority-class baseline (59.38% Neutral). Both zero-shot models suffered class collapse onto the first option in the prompt token distribution.
-> * **In-Context Learning Advantage:** In contrast, the base model with 3-shot in-context learning achieved the strongest performance (41.00% accuracy, 0.8727 F1 on Bearish). The few-shot base model (41% accuracy) outperformed both the fine-tune and the zero-shot base model. We recommend few-shot prompting over fine-tuning for small models on out-of-domain financial text.
-> * **Local MPS Latency:** All measured latencies (1.369s p50 for base zero-shot vs 0.953s p50 for fine-tune, and 0.687s p50 for few-shot) represent local Apple Silicon Metal Performance Shaders (MPS) unified memory execution, completely offline with zero network transit or cloud API latency.
-> * **Hosted Model Evaluation:** Note: Hosted model evaluation is marked TODO as it requires paid API access. We do not estimate metrics.
+> * **Few-Shot Beats Majority Baseline & Zero-Shot:** On the 970-row test split (`59.38%` Neutral, `28.14%` Bullish, `12.47%` Bearish), the naive majority-class baseline (`Always Neutral`) achieves `59.38%` accuracy and `0.2484` Macro-F1. Base `Llama-3.2-1B` with 3-shot in-context exemplars reached **60.72% accuracy** and **0.5775 Macro-F1** (+0.3291 Macro-F1 over the majority baseline). The few-shot base model outperformed both the fine-tune and the zero-shot base model. We recommend few-shot prompting over fine-tuning for small models on out-of-domain financial text.
+> * **Why Both Zero-Shot Models Collapsed (`28.25%` / `28.04%`):** Even when retrained for 1 full epoch directly on the PhraseBank `train.jsonl` split (`--mask-prompt`, validation loss `0.786 -> 0.123`), 7 of 8 assistant tokens in `{"sentiment": "<label>"}` are fixed JSON boilerplate, while `"Bullish"` starts with subword `'B'` (`0.79` next-token probability vs. `0.10` for `Neutral` and `0.10` for `Bear`). As a result, both zero-shot models emitted `"Bullish"` on nearly all test rows (`969/970` and `964/970`), scoring ~31 percentage points below the `59.38%` majority baseline.
+> * **Local Metal vs. Cloud Latency:** All local numbers (`0.428 s`–`0.807 s` p50) were measured directly on Apple Metal (MPS) unified memory after 3 warmup passes, whereas Gemini 3.5 Flash-Lite (`1.076 s` p50, `4.487 s` p95) reflects over-the-wire HTTPS inference on Google's free tier.
 
 ---
 
-### 2. Raw Generation Comparison: Base vs. Fine-Tune
+### 2. Raw Generation Comparison (Test Split Samples)
 
-Inspecting the raw outputs reveals that the fine-tuned model did not learn generalized risk synthesis; it defaulted to a "Bullish" classification while merely copying short 3-word verbatim fragments from the context:
+Comparing raw outputs across Base Zero-Shot, Base Few-Shot (3 exemplars), and the PhraseBank QLoRA Fine-Tune on identical test sentences:
 
-| # | Ground Truth | Context Excerpt | Base Llama-3.2-1B Raw Generation | Kratos QLoRA Fine-Tune Raw Generation | Fine-Tune Error Pattern |
+| # | Ground Truth | Context Excerpt | Base Zero-Shot | Base Few-Shot (3-Shot) | PhraseBank QLoRA Fine-Tune |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | Neutral | *"Following the payment made in April, the company has EUR 23.0M in loans..."* | `{"sentiment": "Bullish", "risk_factor": "Increasing debt obligations"}}` | `{"sentiment": "Bullish", "risk_factor": "Payment made in April"}}` | Copied 4-word snippet verbatim |
-| **2** | Neutral | *"The share subscription period for C options will commence on 1 Sept..."* | `{"sentiment": "Bullish", "risk_factor": "The expiration date is in future, bullish indicator."}` | `{"sentiment": "Bullish", "risk_factor": "Shorter expiration period"}}` | Hallucinated "shorter" qualifier |
-| **3** | Neutral | *"Aspocomp intends to set up a plant to manufacture printed circuit boards..."* | `{"sentiment": "Bullish", "risk_factor": "Investment in new manufacturing plant with high capex."}` | `{"sentiment": "Bullish", "risk_factor": "Investment in new manufacturing facility"}}` | Paraphrased 4-word span |
-| **4** | Bullish | *"Finnish Rautaruukki has been awarded a contract to supply and install..."* | `{"sentiment": "Bullish", "risk_factor": "The contract award is a positive development..."}` | `{"sentiment": "Bullish", "risk_factor": "Contract award"}}` | Copied 2-word fragment verbatim |
-| **5** | Bearish | *"Finnish Bank of Åland reports operating profit fell to EUR 4.9 mn..."* | `{"sentiment": "Bullish", "risk_factor": "Falling operating profit due to increased competition."}` | `{"sentiment": "Bullish", "risk_factor": "Bank's financial performance"}` | Extracted generic 3-word title; missed negative delta |
+| **1** | Neutral | *"Following the payment made in April, the company has EUR 23.0M in loans..."* | `{"sentiment": "Bullish"}` | `{"sentiment": "Neutral"}` | `{"sentiment": "Bullish"}` |
+| **2** | Neutral | *"The share subscription period for C options will commence on 1 Sept..."* | `{"sentiment": "Bullish"}` | `{"sentiment": "Neutral"}` | `{"sentiment": "Bullish"}` |
+| **3** | Neutral | *"Aspocomp intends to set up a plant to manufacture printed circuit boards..."* | `{"sentiment": "Bullish"}` | `{"sentiment": "Bullish"}` | `{"sentiment": "Bullish"}` |
+| **4** | Bullish | *"Finnish Rautaruukki has been awarded a contract to supply and install..."* | `{"sentiment": "Bullish"}` | `{"sentiment": "Neutral"}` | `{"sentiment": "Bullish"}` |
+| **5** | Bearish | *"Finnish Bank of Åland reports operating profit fell to EUR 4.9 mn..."* | `{"sentiment": "Bullish"}` | `{"sentiment": "Neutral"}` | `{"sentiment": "Bullish"}` |
 
 ---
 
-### 3. Confusion Matrices
+### 3. Confusion Matrices (Full 970-Row Test Split & 450-Row Gemini Subset)
 
-#### Base Llama-3.2-1B (Zero-Shot)
+#### Base Llama-3.2-1B (Zero-Shot, 970 rows)
 ```text
                   Predicted Bearish   Predicted Neutral   Predicted Bullish
-Actual Bearish            0                   0                  26
-Actual Neutral            0                   0                 116
-Actual Bullish            0                   0                  58
+Actual Bearish            0                   0                 121
+Actual Neutral            0                   1                 575
+Actual Bullish            0                   0                 273
 ```
-*Zero-shot base collapse: the uncalibrated zero-shot instruct prompt assigns all mass to Bullish without contextual risk sensitivity.*
 
-#### Base Llama-3.2-1B (Few-Shot, 3 Exemplars)
+#### Base Llama-3.2-1B (Few-Shot, 3 Exemplars, 970 rows)
 ```text
                   Predicted Bearish   Predicted Neutral   Predicted Bullish
-Actual Bearish           24                   0                   2
-Actual Neutral            5                   0                 111
-Actual Bullish            0                   0                  58
+Actual Bearish           47                  68                   6
+Actual Neutral           11                 352                 213
+Actual Bullish            1                  82                 190
 ```
-*Few-shot prompting unlocks high-precision downside risk detection: Bearish Recall reaches **92.31%** (24/26) and Precision reaches **82.76%** (F1 = 0.8727).*
+*Few-shot prompting yields genuine 3-class separation: Bearish F1 = **0.5222** (`79.7%` precision), Neutral F1 = **0.6531**, Bullish F1 = **0.5572** (`Macro-F1 = 0.5775`).*
 
-#### Kratos QLoRA Fine-Tune (Zero-Shot)
+#### Kratos PhraseBank QLoRA Fine-Tune (Zero-Shot, 970 rows)
 ```text
-                  Predicted Bearish   Predicted Neutral   Predicted Bullish
-Actual Bearish            0                   0                  26
-Actual Neutral            0                   0                 116
-Actual Bullish            0                   0                  58
+                  Predicted Bearish   Predicted Neutral   Predicted Bullish   Unparseable
+Actual Bearish            0                   0                 121                 0
+Actual Neutral            0                   0                 571                 5
+Actual Bullish            0                   0                 272                 1
+```
+
+#### Gemini 3.5 Flash-Lite (Free Tier, 450/970 rows before 500 RPD quota limit)
+```text
+                  Predicted Bearish   Predicted Neutral   Predicted Bullish   Unparseable
+Actual Bearish           58                   3                   0                 0
+Actual Neutral           13                 198                  41                 1
+Actual Bullish            0                  20                 116                 0
 ```
 
 ---
 
-### 4. Qualitative Failure Case Analysis
+### 4. Qualitative Failure Case Analysis (970-Row Evaluation)
 
-| Case ID & Financial Headline | Ground Truth | Predicted | Primary Root Cause |
+| Case ID & Financial Headline | Ground Truth | Few-Shot Predicted | Primary Root Cause |
 | :--- | :--- | :--- | :--- |
-| **#1: Comparative Downtrends**<br/>*"Operating profit, excluding non-recurring items, totalled EUR 1.0 mn, down from EUR 1.6 mn."* | **Bearish** | **Bullish** *(Zero-Shot)*<br/>**Bearish** *(Few-Shot)* | Zero-shot attention anchors heavily on positive nominal tokens (*"profit"*, *"EUR 1.0 mn"*), neglecting comparative decrement phrases (*"down from"*). Few-shot exemplars successfully steer attention to the relational drop. |
-| **#2: Nominal Price vs. Percent Decline**<br/>*"Nokia's U.S. shares were 3.3 percent lower at $ 12.73 by 1750 GMT."* | **Bearish** | **Bullish** *(All Models)* | Co-occurrence of standard trading identifiers and absolute dollar figures triggers equity-activity bias, blinding the model to the explicit negative percent change. |
-| **#3: Operational Restructuring Over-Penalization**<br/>*"As a result, a total of 82 employees would be given notice."* | **Neutral** | **Bearish** *(Few-Shot)* | In corporate reporting, factual labor notifications without reported adverse financial losses are annotated as Neutral. Few-shot conditioning over-weights workforce reduction terms (*"given notice"*), falsely classifying it as an operational crisis. |
-| **#4: Mixed Multi-Clause Financial Signals**<br/>*"In the first half of 2008, operating profit fell to EUR 11.8 mn from EUR 18.9 mn, while net interest income increased to EUR 20.9 mn."* | **Bearish** | **Bullish** *(Zero-Shot)*<br/>**Bearish** *(Few-Shot)* | Competing clauses (operating profit contraction vs. interest income growth) create conflicting token activations; ungrounded zero-shot defaults to positive expansion, whereas few-shot priors correctly prioritize core operating profit contraction. |
+| **#478: Forward Capex Plans**<br/>*"Aspocomp intends to set up a plant to manufacture printed circuit boards with an investment of Rs310 crore."* | **Neutral** | **Bullish** | Model equates capital expenditure expansion plans with positive revenue growth, whereas PhraseBank annotates unconfirmed capex announcements as Neutral. |
+| **#810: Infrastructure Contract Award**<br/>*"Finnish Rautaruukki has been awarded a contract to supply and install steel superstructures for the Partihallsförbindelsen bridge..."* | **Bullish** | **Neutral** | Absence of explicit financial figures (revenue/margin numbers) causes the 1B few-shot model to treat the contract announcement as purely factual/Neutral. |
+| **#4648: Comparative Profit Contraction**<br/>*"Finnish Bank of Åland reports its operating profit fell to EUR 4.9 mn in Q3 2007 from EUR 5.6 mn in Q3 2006."* | **Bearish** | **Neutral** | Competing positive anchor (*"operating profit"*) vs. comparative decrement (*"fell to ... from ..."*) causes the 1B model to hedge toward Neutral. |
+| **#1293: Divergent Peer Movements**<br/>*"Neste Oil extended yesterday's gains and put on 0.49 pct to 22.72 eur, while utility Fortum shed 1.14 pct to 20.76 eur."* | **Neutral** | **Bullish** | Mixed cross-ticker performance (`+0.49%` vs. `-1.14%`) results in Neutral human annotation, while the model keys on the opening positive gain clause. |
 
 ---
 
@@ -281,15 +290,19 @@ python kratos_cli.py
 ```
 
 ### 6. Run Evaluation Benchmarks
-Run the empirical benchmark evaluation on the Financial PhraseBank dataset:
+Run the empirical benchmark evaluation on the full 970-row Financial PhraseBank test split:
 ```bash
-# Prepare dataset split
+# 1. Prepare dataset split (3,876 train / 970 held-out test)
 python benchmarks/prepare_data.py
+python benchmarks/prepare_lora_data.py
 
-# Evaluate Base, Few-Shot, and Fine-Tuned models
-python benchmarks/evaluate.py --limit 200 --models base_zero_shot base_few_shot fine_tuned
+# 2. Evaluate Base Zero-Shot, Base Few-Shot, and PhraseBank QLoRA on all 970 rows
+python benchmarks/evaluate_mlx.py --models base_zero_shot base_few_shot qlora_finetuned
 
-# Evaluate AST Sandbox vs. LLM-Only Arithmetic (35 ratio cases)
+# 3. Evaluate Free-Tier Gemini 3.5 Flash-Lite
+python benchmarks/evaluate_gemini.py
+
+# 4. Evaluate End-to-End Tool-Calling vs. LLM-Only Arithmetic (35 ratio cases)
 python benchmarks/evaluate_ast.py
 ```
 
@@ -297,10 +310,10 @@ python benchmarks/evaluate_ast.py
 
 ## Training Provenance & MLOps
 
-* **Dataset Lineage:** Fine-tuning corpus (`zeroshot/twitter-financial-news-sentiment`, Parquet-backed) verified with zero data leakage against the held-out evaluation benchmark (`takala/financial_phrasebank`). See [DATA_PROVENANCE.md](benchmarks/DATA_PROVENANCE.md) for full audit.
-* **Supervised Fine-Tuning:** Executed via Unsloth on an NVIDIA Tesla T4 using 4-bit QLoRA optimizations.
-* **Optimization & Loss Convergence (Supporting Material):** Cross-entropy training loss reduced from **4.69** to **1.01** across 3 epochs. While reported in ML tracking logs, actual operational efficacy is validated through the Macro-F1 and AST precision benchmarks detailed above.
-* **Telemetry & Tracking:** Experiment telemetry, learning rate schedules, and gradient updates tracked live via [Weights & Biases](https://wandb.ai/ankith8804-sforger/huggingface).
+* **Dataset Lineage:** Both the initial exploratory GGUF (`zeroshot/twitter-financial-news-sentiment`) and the controlled PhraseBank QLoRA retrain (`benchmarks/data/mlx_lora/train.jsonl`, 3,486 train + 388 valid rows) are strictly isolated from the 970-row held-out test split (`benchmarks/data/test.jsonl`, 0 duplicate overlap). See [DATA_PROVENANCE.md](benchmarks/DATA_PROVENANCE.md) for full audit.
+* **PhraseBank QLoRA Fine-Tuning:** Executed locally on Apple Silicon Metal via `mlx_lm lora` on 4-bit `mlx-community/Llama-3.2-1B-Instruct-4bit` (`--mask-prompt`, 8 layers, rank 8, 1 full epoch / 436 steps, validation loss `0.786 -> 0.123`).
+* **Optimization & Loss Convergence (Supporting Material):** Cross-entropy training loss converged in both the initial T4 run (`4.69 -> 1.01`) and the PhraseBank MLX QLoRA run (`val 0.786 -> 0.123`), though empirical evaluation demonstrates that Macro-F1 and Accuracy—not training loss—capture real generalization.
+* **Telemetry & Tracking:** Initial T4 experiment telemetry tracked via [Weights & Biases](https://wandb.ai/ankith8804-sforger/huggingface).
 
 ---
 
