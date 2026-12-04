@@ -10,11 +10,19 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from mlx_lm import generate, load
-from mlx_lm.sample_utils import make_sampler
 from rich.console import Console
 from rich.table import Table
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+
+try:
+    import mlx.core as mx
+    from mlx_lm import generate, load
+    from mlx_lm.sample_utils import make_sampler
+except ImportError:  # pragma: no cover
+    mx = None
+    generate = None
+    load = None
+    make_sampler = None
 
 CONSOLE = Console()
 VALID_SENTIMENTS = ["Bearish", "Neutral", "Bullish"]
@@ -26,40 +34,49 @@ SYSTEM_PROMPT = (
 )
 
 
+def _map_label_token(token: str) -> str | None:
+    cleaned = re.sub(r"[^a-z]", "", token.strip().lower())
+    if cleaned in ("bearish", "negative", "bear"):
+        return "Bearish"
+    if cleaned in ("neutral",):
+        return "Neutral"
+    if cleaned in ("bullish", "positive", "bull"):
+        return "Bullish"
+    return None
+
+
 def normalize_sentiment(raw: str) -> str:
+    """Parse JSON or free-form sentiment text without defaulting unparseable outputs to any class."""
     if not raw:
         return "Unparseable"
-    cleaned = raw.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.IGNORECASE | re.DOTALL).strip()
+
     try:
         obj = json.loads(cleaned)
         if isinstance(obj, dict) and "sentiment" in obj:
-            s = str(obj["sentiment"]).strip().capitalize()
-            if s in VALID_SENTIMENTS:
-                return s
-            if s in ("Positive", "Bull"):
-                return "Bullish"
-            if s in ("Negative", "Bear"):
-                return "Bearish"
+            mapped = _map_label_token(str(obj["sentiment"]))
+            if mapped is not None:
+                return mapped
     except Exception:
         pass
 
     match = re.search(r'"sentiment"\s*:\s*"([^"]+)"', cleaned, re.IGNORECASE)
     if match:
-        s = match.group(1).strip().capitalize()
-        if s in VALID_SENTIMENTS:
-            return s
-        if s in ("Positive", "Bull"):
-            return "Bullish"
-        if s in ("Negative", "Bear"):
-            return "Bearish"
+        mapped = _map_label_token(match.group(1))
+        if mapped is not None:
+            return mapped
 
-    lower = cleaned.lower()
-    if "bearish" in lower or "negative" in lower:
-        return "Bearish"
-    if "bullish" in lower or "positive" in lower:
-        return "Bullish"
-    if "neutral" in lower:
-        return "Neutral"
+    # Handle multi-word outputs ("The sentiment is Neutral.") and trailing punctuation
+    tokens = re.findall(r"\b(bearish|neutral|bullish|negative|positive)\b", cleaned, flags=re.IGNORECASE)
+    if len(tokens) == 1:
+        mapped = _map_label_token(tokens[0])
+        if mapped is not None:
+            return mapped
+    elif len(tokens) > 1:
+        mapped = _map_label_token(tokens[-1])
+        if mapped is not None:
+            return mapped
+
     return "Unparseable"
 
 
@@ -95,13 +112,38 @@ def build_messages(text: str, mode: str, few_shot_examples: list[dict[str, Any]]
     return messages
 
 
+def encode_prompt_ids(tokenizer: Any, messages: list[dict[str, str]]) -> list[int]:
+    """Encode chat messages identically to mlx_lm ChatDataset (no duplicate BOS token)."""
+    templated = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True)
+    if isinstance(templated, dict) or hasattr(templated, "get"):
+        return list(templated["input_ids"])
+    return list(templated)
+
+
 def warmup_model(model: Any, tokenizer: Any, mode: str, few_shot_examples: list[dict[str, Any]] | None, n_warmup: int = 3) -> None:
     sampler = make_sampler(temp=0.0)
     msgs = build_messages("Operating profit increased by 12% in Q2.", mode, few_shot_examples)
-    prompt = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    prompt_ids = encode_prompt_ids(tokenizer, msgs)
     CONSOLE.print(f"[dim]Running {n_warmup} warmup generations (discarded before timing)...[/dim]")
     for _ in range(n_warmup):
-        generate(model, tokenizer, prompt=prompt, max_tokens=16, sampler=sampler, verbose=False)
+        generate(model, tokenizer, prompt=prompt_ids, max_tokens=16, sampler=sampler, verbose=False)
+
+
+def verify_adapter_loaded(model: Any, adapter_path: str) -> None:
+    """Confirm LoRA adapter layers are attached and contain non-zero weights."""
+    last_q = model.model.layers[-1].self_attn.q_proj
+    if not hasattr(last_q, "lora_a") or not hasattr(last_q, "lora_b"):
+        raise RuntimeError(f"Adapter from {adapter_path} did not attach LoRALinear layers to model.")
+    a_norm = float(mx.linalg.norm(last_q.lora_a))
+    b_norm = float(mx.linalg.norm(last_q.lora_b))
+    a_sample = [round(float(x), 5) for x in last_q.lora_a[0, :4].tolist()]
+    b_sample = [round(float(x), 5) for x in last_q.lora_b[:4, 0].tolist()]
+    if a_norm == 0.0 or b_norm == 0.0:
+        raise RuntimeError(f"Adapter weights at {adapter_path} are zero!")
+    CONSOLE.print(
+        f"[green]Verified LoRA adapter loaded from {adapter_path}: "
+        f"lora_a norm={a_norm:.4f} sample={a_sample}, lora_b norm={b_norm:.4f} sample={b_sample}[/green]"
+    )
 
 
 def evaluate_mlx_config(
@@ -115,6 +157,8 @@ def evaluate_mlx_config(
 ) -> dict[str, Any]:
     CONSOLE.print(f"[bold cyan]Loading {model_id} (adapter={adapter_path})...[/bold cyan]")
     model, tokenizer = load(model_id, adapter_path=adapter_path)
+    if adapter_path:
+        verify_adapter_loaded(model, adapter_path)
     sampler = make_sampler(temp=0.0)
 
     warmup_model(model, tokenizer, mode, few_shot_examples, n_warmup=3)
@@ -130,10 +174,10 @@ def evaluate_mlx_config(
 
     for idx, sample in enumerate(test_records):
         msgs = build_messages(sample["text"], mode, few_shot_examples)
-        prompt = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+        prompt_ids = encode_prompt_ids(tokenizer, msgs)
 
         t0 = time.perf_counter()
-        raw_output = generate(model, tokenizer, prompt=prompt, max_tokens=18, sampler=sampler, verbose=False).strip()
+        raw_output = generate(model, tokenizer, prompt=prompt_ids, max_tokens=18, sampler=sampler, verbose=False).strip()
         elapsed = time.perf_counter() - t0
 
         pred_label = normalize_sentiment(raw_output)
@@ -291,6 +335,17 @@ def main() -> None:
 
     CONSOLE.print(table)
     CONSOLE.print(f"[bold green]Saved full benchmark summary to {summary_path}[/bold green]")
+
+    if "base_zero_shot" in summary and "qlora_finetuned" in summary and args.limit:
+        b_path = Path(summary["base_zero_shot"]["predictions_file"])
+        q_path = Path(summary["qlora_finetuned"]["predictions_file"])
+        b_rows = load_jsonl(b_path)
+        q_rows = load_jsonl(q_path)
+        CONSOLE.print(f"\n[bold yellow]Side-by-Side Raw Outputs ({len(b_rows)} samples):[/bold yellow]")
+        for i, (b, q) in enumerate(zip(b_rows, q_rows), 1):
+            CONSOLE.print(
+                f"[{i:02d}] Gold={b['true_sentiment']:7s} | Base={b['raw_output']!r} | QLoRA={q['raw_output']!r}"
+            )
 
 
 if __name__ == "__main__":

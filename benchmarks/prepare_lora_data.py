@@ -36,13 +36,29 @@ def main() -> None:
     with test_path.open("r", encoding="utf-8") as f:
         test_rows = [json.loads(line) for line in f if line.strip()]
 
-    # Verify zero overlap between train and test splits
-    train_texts = {r["text"].strip() for r in train_rows}
+    # Verify zero overlap between train and test splits, and deduplicate train rows
     test_texts = {r["text"].strip() for r in test_rows}
-    overlap = train_texts & test_texts
-    if overlap:
-        print(f"Warning: {len(overlap)} duplicate texts exist naturally in raw dataset; removing from training split.")
-        train_rows = [r for r in train_rows if r["text"].strip() not in test_texts]
+    seen_texts: set[str] = set()
+    deduped_train: list[dict] = []
+    removed_test_dups = 0
+    removed_internal_dups = 0
+    for r in train_rows:
+        t = r["text"].strip()
+        if t in test_texts:
+            removed_test_dups += 1
+            continue
+        if t in seen_texts:
+            removed_internal_dups += 1
+            continue
+        seen_texts.add(t)
+        deduped_train.append(r)
+
+    if removed_test_dups or removed_internal_dups:
+        print(
+            f"Deduplicated train split: removed {removed_test_dups} test overlaps "
+            f"and {removed_internal_dups} internal duplicates."
+        )
+    train_rows = deduped_train
 
     labels = [r["sentiment"] for r in train_rows]
     tr_split, val_split = train_test_split(
